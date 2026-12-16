@@ -1,226 +1,2081 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Healthcare Device Insight Automation</title>
-    <link rel="stylesheet" href="styles.css">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f4f6f8;
-            color: #1f2937;
-            line-height: 1.6;
-        }
+  <meta
+    name="description"
+    content="Enterprise Generative AI case study covering healthcare device intelligence, LLM integration, stakeholder engagement, solution architecture, enterprise data engineering and business workflow automation."
+  />
 
-        .container {
-            max-width: 1100px;
-            margin: 40px auto;
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 18px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            border-top: 8px solid #febe10;
-        }
+  <title>Enterprise Generative AI — Healthcare Device Intelligence | C5i</title>
 
-        h1 {
-            font-size: 34px;
-            color: #003b5c;
-            margin-bottom: 32px;
-            line-height: 1.2;
-            font-weight: 800;
-        }
+  <style>
 
-        section {
-            margin-bottom: 34px;
-            padding: 24px;
-            border-radius: 16px;
-            background: #f9fafb;
-            border-left: 6px solid #febe10;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        h2 {
-            font-size: 24px;
-            color: #003b5c;
-            margin-bottom: 14px;
-            font-weight: 800;
-        }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      color: #1f2937;
+      line-height: 1.6;
+    }
 
-        p {
-            font-size: 16px;
-            margin-bottom: 12px;
-            color: #374151;
-        }
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 40px;
+      background: #ffffff;
+      border-radius: 18px;
+      border-top: 8px solid #febe10;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
 
-        ul {
-            padding-left: 20px;
-            margin-top: 10px;
-        }
+    h1 {
+      margin-bottom: 12px;
+      color: #003b5c;
+      font-size: 34px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
 
-        li {
-            margin-bottom: 10px;
-            font-size: 16px;
-            color: #374151;
-        }
+    .subtitle {
+      max-width: 950px;
+      margin-bottom: 18px;
+      color: #4b5563;
+      font-size: 17px;
+    }
 
-        strong {
-            color: #003b5c;
-            font-weight: 700;
-        }
+    .author {
+      margin-bottom: 24px;
+      color: #4b5563;
+      font-size: 15px;
+    }
 
-        section:nth-of-type(2) ul,
-        section:nth-of-type(3) ul,
-        section:nth-of-type(6) ul {
-            list-style: none;
-            padding-left: 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 18px;
-            margin-top: 18px;
-        }
+    .role-tag {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 6px 14px;
+      background: #003b5c;
+      color: #ffffff;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+    }
 
-        section:nth-of-type(2) li,
-        section:nth-of-type(3) li,
-        section:nth-of-type(6) li {
-            background: #ffffff;
-            padding: 18px;
-            border-radius: 14px;
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-            margin-bottom: 0;
-        }
+    section {
+      margin-bottom: 30px;
+      padding: 24px;
+      background: #f9fafb;
+      border-left: 6px solid #febe10;
+      border-radius: 16px;
+    }
 
-        section:nth-of-type(6) {
-            background: #003b5c;
-            border-left: 6px solid #febe10;
-        }
+    h2 {
+      margin-bottom: 14px;
+      color: #003b5c;
+      font-size: 24px;
+      font-weight: 800;
+    }
 
-        section:nth-of-type(6) h2 {
-            color: #febe10;
-        }
+    h3 {
+      margin-bottom: 8px;
+      color: #003b5c;
+      font-size: 18px;
+    }
 
-        section:nth-of-type(6) li {
-            background: #ffffff;
-            color: #374151;
-        }
+    p {
+      margin-bottom: 12px;
+      color: #374151;
+      font-size: 16px;
+    }
 
-        section:last-of-type {
-            background: #fff8db;
-            border-left: 6px solid #f3d66b;
-            border: 1px solid #f3d66b;
-        }
+    p:last-child {
+      margin-bottom: 0;
+    }
 
-        section:last-of-type h2 {
-            color: #003b5c;
-        }
+    strong {
+      color: #003b5c;
+      font-weight: 700;
+    }
 
-        section:last-of-type p {
-            color: #374151;
-        }
+    ul,
+    ol {
+      margin-top: 10px;
+      padding-left: 22px;
+    }
 
-        @media (max-width: 768px) {
-            .container {
-                margin: 20px;
-                padding: 24px;
-            }
+    li {
+      margin-bottom: 12px;
+      color: #374151;
+      font-size: 16px;
+    }
 
-            h1 {
-                font-size: 28px;
-            }
+    li:last-child {
+      margin-bottom: 0;
+    }
 
-            h2 {
-                font-size: 21px;
-            }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
 
-            section {
-                padding: 18px;
-            }
+    .card {
+      padding: 18px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
 
-            section:nth-of-type(2) ul,
-            section:nth-of-type(3) ul,
-            section:nth-of-type(6) ul {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    .card p {
+      font-size: 15px;
+    }
+
+    .metric {
+      display: block;
+      margin-bottom: 6px;
+      color: #003b5c;
+      font-size: 30px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .label {
+      display: block;
+      margin-bottom: 8px;
+      color: #003b5c;
+      font-weight: bold;
+    }
+
+    .tech-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .tech-item {
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    .architecture {
+      max-width: 850px;
+      margin: 24px auto;
+    }
+
+    .architecture-node {
+      padding: 18px;
+      background: #ffffff;
+      border: 2px solid #003b5c;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .architecture-node h3 {
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+
+    .architecture-node p {
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    .architecture-node.highlight {
+      background: #003b5c;
+      border-color: #003b5c;
+    }
+
+    .architecture-node.highlight h3 {
+      color: #febe10;
+    }
+
+    .architecture-node.highlight p {
+      color: #ffffff;
+    }
+
+    .architecture-node.output {
+      background: #fff8db;
+      border-color: #febe10;
+    }
+
+    .architecture-arrow {
+      color: #003b5c;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .architecture-branch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .impact-box {
+      margin-top: 18px;
+      padding: 22px;
+      background: #003b5c;
+      border-radius: 16px;
+    }
+
+    .impact-box h3,
+    .impact-box strong {
+      color: #febe10;
+    }
+
+    .impact-box p {
+      color: #ffffff;
+    }
+
+    .example-panel {
+      margin-top: 20px;
+      padding: 22px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+    }
+
+    .example-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .example-tag {
+      padding: 5px 10px;
+      background: #eef2f7;
+      color: #4b5563;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .example-data {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .data-item {
+      padding: 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+    }
+
+    .data-item span {
+      display: block;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .data-item strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 16px;
+    }
+
+    .generated-insight {
+      padding: 18px;
+      background: #fff8db;
+      border-left: 5px solid #febe10;
+      border-radius: 10px;
+    }
+
+    .generated-insight h3 {
+      font-size: 16px;
+    }
+
+    .generated-insight p {
+      margin-bottom: 0;
+      font-size: 15px;
+    }
+
+    .note {
+      margin-top: 18px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .footer-note {
+      padding: 18px;
+      background: #fff8db;
+      border: 1px solid #f3d66b;
+      border-radius: 12px;
+      color: #374151;
+      font-size: 15px;
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+
+      .container {
+        margin: 16px;
+        padding: 22px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 21px;
+      }
+
+      section {
+        padding: 18px;
+      }
+
+      .grid,
+      .tech-list,
+      .architecture-branch,
+      .example-data {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+  </style>
+
 </head>
+
 <body>
-    <div class="container">
-        <h1>Healthcare Device Insight Automation</h1>
 
-        <section>
-            <h2>Project Overview</h2>
-            <p>This project involved the development of a Natural Language Generation (NLG) engine to convert complex device analytics 
-into human-readable insights for non-technical stakeholders in the healthcare industry. Focused on equipment like MRI and CT scan machines,
-  the system extracted descriptive insights from raw data and used large language models (LLMs) to generate context-aware narratives. 
-  These narratives were displayed on a Power BI dashboard, allowing stakeholders to gain actionable information by simply hovering over data points. 
-The solution streamlined decision-making and improved communication between technical teams and business users..</p>
-        </section>
+  <main class="container">
 
-        <section>
-            <h2>Key Features</h2>
-            <ul>
-                <li><strong>Descriptive Insight Extraction </strong>:Parsed raw data to identify critical metrics like warranty status, AMC coverage, device health, and customer satisfaction.</li>
-                <li><strong>Natural Language Summarization </strong>:Used LLMs to translate technical insights into concise, readable summaries.</li>
-                <li><strong>Interactive Dashboard Integration </strong>:Enabled insight display on hover within Power BI dashboards for real-time understanding.</li>
-                <li><strong>Action-Oriented Feedback </strong>:Provided intuitive insights to guide stakeholder actions on device servicing, contract renewals, and client satisfaction improvements.</li>
-                <li><strong>Scalable Design </strong>:Built to accommodate expanding datasets and additional device categories.</li>
-            </ul>
-        </section>
+    <!-- ==================== HEADER ==================== -->
 
-        <section>
-            <h2>Technologies and Tools</h2>
-            <ul>
-                <li><strong>Programming Languages</strong>: Python</li>
-                <li><strong>Machine Learning & NLP</strong>: Hugging Face Transformers, OpenAI,</li>
-                <li><strong>Data Processing</strong>: Pandas, NumPy</li>
-                <li><strong>Data Storage</strong>: SQL, Excel-based integration for legacy data</li>
-                 <li><strong> Visualization</strong>: PowerBI </li>
-            </ul>
-        </section>
+    <header>
 
-        <section>
-            <h2>Problem Statement</h2>
-            <p>Non-technical stakeholders in healthcare operations often struggled to interpret complex device data such as service contracts, usage patterns,
-  and health indicators. This resulted in delayed decisions, missed SLA deadlines, and suboptimal client servicing.
-  There was a need for a system that could present technical analytics in a simplified, actionable format directly within their existing reporting tools.</p>
-        </section>
+      <div class="role-tag">
+        Generative AI &amp; Enterprise Solution Engineering
+      </div>
 
-        <section>
-            <h2>Solution Approach</h2>
-            <p>The solution consisted of an end-to-end pipeline that extracted key descriptive statistics from healthcare device data,
-passed them through an LLM-based NLG engine, and delivered context-rich summaries through Power BI. On hover, users could instantly read insights 
-like which clients were dissatisfied, which machines were approaching warranty expiration,
-  or which devices needed servicing. This enabled proactive engagement and streamlined stakeholder response.</p>
-        </section>
+      <h1>
+        Enterprise Generative AI — Healthcare Device
+        Intelligence &amp; Workflow Automation
+      </h1>
 
-        <section>
-            <h2>Results</h2>
-            <ul>
-                <li><strong>Increased Actionability:</strong> Enabled faster and more informed decision-making by non-technical users.</li>
-                <li><strong>Improved Client Satisfaction:</strong> Stakeholders could proactively identify unhappy clients and take corrective action.</li>
-                <li><strong>Operational Efficiency:</strong> Reduced time spent in meetings and follow-ups by 40%.</li>
-                <li><strong>Asset Visibility:</strong> Achieved 100% traceability of device status across warranty and AMC contracts.</li>
-            </ul>
-        </section>
+      <p class="subtitle">
+        Transforming complex healthcare equipment analytics
+        into contextual, actionable business intelligence
+        through LLM integration, enterprise data engineering
+        and embedded operational workflows.
+      </p>
 
-        <section>
-            <h2>Challenges</h2>
-            <p>Key challenges included ensuring the LLM-generated summaries were accurate and contextually relevant,
-integrating the system smoothly with Power BI, and handling fragmented and inconsistent legacy data. Additionally,
-  balancing summarization brevity with actionable depth required iterative tuning of the NLG output and stakeholder feedback loops.
-</p>
-        </section>
+      <p class="author">
+        <strong>Manish Saroha</strong> |
+        C5i |
+        Senior Data Scientist |
+        April 2024 – November 2025
+      </p>
 
+    </header>
 
-    
+    <!-- ==================== EXECUTIVE SUMMARY ==================== -->
+
+    <section>
+
+      <h2>Executive Summary</h2>
+
+      <p>
+        Developed an enterprise Generative AI solution
+        that transforms complex healthcare device analytics
+        into concise, context-aware natural-language
+        insights for non-technical business stakeholders.
+      </p>
+
+      <p>
+        The solution focused on healthcare equipment,
+        including <strong>MRI and CT scan machines</strong>,
+        integrating device-health indicators, usage patterns,
+        warranty information, Annual Maintenance Contracts
+        (AMC) and customer satisfaction data.
+      </p>
+
+      <p>
+        The engineering solution combined enterprise data
+        processing, descriptive analytics, large language
+        models and interactive Power BI integration,
+        allowing business users to consume actionable
+        intelligence directly within their existing
+        operational reporting environment.
+      </p>
+
+      <p>
+        My responsibilities extended beyond traditional
+        data science to understanding stakeholder requirements,
+        designing the technical solution, implementing
+        LLM-based workflows, integrating the outputs into
+        business applications and refining the solution
+        through stakeholder feedback.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <span class="metric">40%</span>
+
+          <span class="label">
+            Reduction in coordination time
+          </span>
+
+          <p>
+            Reported reduction in time spent on
+            meetings and operational follow-ups.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">100%</span>
+
+          <span class="label">
+            Device-status traceability
+          </span>
+
+          <p>
+            Reported visibility of device status
+            across warranty and AMC contracts
+            within the covered reporting scope.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">Embedded AI</span>
+
+          <span class="label">
+            Business workflow integration
+          </span>
+
+          <p>
+            Contextual AI-generated insights
+            delivered directly through Power BI
+            dashboard interactions.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== BUSINESS DISCOVERY ==================== -->
+
+    <section>
+
+      <h2>Business Problem &amp; Stakeholder Requirements</h2>
+
+      <p>
+        Healthcare service operations generate substantial
+        amounts of technical and commercial information,
+        including equipment performance, service contracts,
+        usage statistics and customer satisfaction indicators.
+      </p>
+
+      <p>
+        Although this information was available through
+        existing reporting systems, non-technical
+        stakeholders often struggled to interpret the
+        underlying data and determine which operational
+        actions required immediate attention.
+      </p>
+
+      <p>
+        This created a dependency on technical teams
+        for explanations, additional analysis, meetings
+        and operational follow-ups.
+      </p>
+
+      <p>
+        The business challenge was therefore not simply
+        to generate reports, but to make existing
+        enterprise intelligence understandable and
+        actionable at the point of decision-making.
+      </p>
+
+      <p>
+        The solution addressed the following operational
+        requirements:
+      </p>
+
+      <ul>
+
+        <li>
+          Simplify complex device analytics for
+          non-technical business users.
+        </li>
+
+        <li>
+          Improve visibility into device health,
+          warranty status and service contracts.
+        </li>
+
+        <li>
+          Identify customers requiring proactive
+          engagement or additional attention.
+        </li>
+
+        <li>
+          Reduce dependency on manual interpretation
+          and repeated technical discussions.
+        </li>
+
+        <li>
+          Integrate AI-generated explanations directly
+          into the existing Power BI reporting environment.
+        </li>
+
+        <li>
+          Support faster decisions around servicing,
+          contract renewals and customer engagement.
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- ==================== MY ROLE ==================== -->
+
+    <section>
+
+      <h2>My Role &amp; Engineering Responsibilities</h2>
+
+      <p>
+        As a Senior Data Scientist at C5i, I worked at
+        the intersection of Generative AI, software
+        engineering, enterprise analytics and
+        business-facing solution delivery.
+      </p>
+
+      <p>
+        My contribution focused on translating business
+        reporting requirements into an integrated
+        AI capability that could be consumed directly
+        within existing operational workflows.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Stakeholder Requirements</h3>
+
+          <p>
+            Translated business-user requirements
+            into actionable technical specifications,
+            identifying the information stakeholders
+            needed for operational decision-making.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Technical Problem Scoping</h3>
+
+          <p>
+            Identified the gap between available
+            device analytics and stakeholder
+            understanding, defining the role of
+            natural-language intelligence within
+            the existing reporting environment.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Solution Architecture</h3>
+
+          <p>
+            Designed an integrated workflow connecting
+            enterprise data sources, descriptive
+            analytics, contextual inputs, LLM-based
+            generation and Power BI delivery.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Hands-on GenAI Engineering</h3>
+
+          <p>
+            Developed Python-based data-processing
+            and natural language generation workflows,
+            integrating LLM capabilities to transform
+            structured analytics into contextual narratives.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Enterprise Application Integration</h3>
+
+          <p>
+            Integrated AI-generated insights into
+            Power BI dashboard interactions, enabling
+            users to access contextual explanations
+            without leaving existing business tools.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Stakeholder Feedback &amp; Iteration</h3>
+
+          <p>
+            Refined the generated insights using
+            stakeholder feedback, balancing technical
+            accuracy, readability, contextual relevance
+            and actionable detail.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== SOLUTION ARCHITECTURE ==================== -->
+
+    <section>
+
+      <h2>End-to-End Solution Architecture</h2>
+
+      <p>
+        The solution was engineered as an embedded
+        Generative AI capability rather than a standalone
+        chatbot or an isolated natural language model.
+      </p>
+
+      <p>
+        Structured business information was transformed
+        into contextual inputs for an LLM-based NLG engine,
+        with the generated narratives delivered through
+        existing enterprise dashboards.
+      </p>
+
+      <div class="architecture">
+
+        <div class="architecture-node">
+
+          <h3>Enterprise Healthcare Device Data</h3>
+
+          <p>
+            MRI and CT equipment |
+            Device telemetry |
+            Warranty information |
+            AMC contracts |
+            Usage metrics |
+            Customer satisfaction
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node">
+
+          <h3>Enterprise Data Integration</h3>
+
+          <p>
+            SQL data sources |
+            Legacy Excel integration |
+            Python |
+            pandas |
+            NumPy |
+            Data standardisation
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-branch">
+
+          <div class="architecture-node">
+
+            <h3>Device Intelligence</h3>
+
+            <p>
+              Device health, equipment usage,
+              servicing requirements and
+              operational performance indicators.
+            </p>
+
+          </div>
+
+          <div class="architecture-node">
+
+            <h3>Commercial Intelligence</h3>
+
+            <p>
+              Warranty status, AMC coverage,
+              contract information and
+              customer satisfaction indicators.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node">
+
+          <h3>Descriptive Analytics &amp; Context Preparation</h3>
+
+          <p>
+            Relevant business metrics |
+            Structured descriptive insights |
+            Device-specific context |
+            Natural language generation inputs
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node highlight">
+
+          <h3>LLM-Powered Natural Language Generation Engine</h3>
+
+          <p>
+            OpenAI |
+            Hugging Face Transformers |
+            Contextual summarisation |
+            Business-oriented narrative generation
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node">
+
+          <h3>Business Insight Delivery</h3>
+
+          <p>
+            Concise device summaries |
+            Service-related insights |
+            Contract visibility |
+            Customer engagement recommendations
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node output">
+
+          <h3>Power BI Enterprise Dashboard</h3>
+
+          <p>
+            Embedded natural-language insights |
+            Interactive hover-based explanations |
+            Contextual device intelligence
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node output">
+
+          <h3>Business &amp; Operational Stakeholders</h3>
+
+          <p>
+            Service prioritisation |
+            Contract management |
+            Customer engagement |
+            Informed operational decisions
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="note">
+        The diagram represents the logical solution
+        architecture and business workflow rather than
+        confidential infrastructure or physical
+        deployment topology.
+      </p>
+
+    </section>
+
+    <!-- ==================== ENGINEERING IMPLEMENTATION ==================== -->
+
+    <section>
+
+      <h2>Engineering Implementation</h2>
+
+      <ul>
+
+        <li>
+
+          <strong>Enterprise Data Integration:</strong>
+
+          Integrated healthcare device information
+          from SQL and legacy Excel-based data sources,
+          consolidating technical and commercial
+          information into consistent analytical inputs.
+
+        </li>
+
+        <li>
+
+          <strong>Data Preparation &amp; Standardisation:</strong>
+
+          Developed Python-based workflows using
+          pandas and NumPy to prepare fragmented
+          device information and descriptive metrics.
+
+        </li>
+
+        <li>
+
+          <strong>Business Insight Extraction:</strong>
+
+          Extracted meaningful device-health indicators,
+          equipment usage statistics, warranty information,
+          AMC coverage and customer satisfaction metrics.
+
+        </li>
+
+        <li>
+
+          <strong>Context Preparation:</strong>
+
+          Organised relevant device-specific analytical
+          information into contextual inputs suitable
+          for natural language generation.
+
+        </li>
+
+        <li>
+
+          <strong>LLM Integration:</strong>
+
+          Integrated large language model capabilities
+          using OpenAI and Hugging Face technologies
+          to convert structured business analytics
+          into human-readable narratives.
+
+        </li>
+
+        <li>
+
+          <strong>Natural Language Generation:</strong>
+
+          Generated concise, context-aware summaries
+          that highlighted relevant operational
+          information and potential areas requiring attention.
+
+        </li>
+
+        <li>
+
+          <strong>Application Integration:</strong>
+
+          Integrated generated narratives into the
+          Power BI reporting environment through
+          contextual hover-based interactions.
+
+        </li>
+
+        <li>
+
+          <strong>Iterative Solution Refinement:</strong>
+
+          Refined the generation workflow and narrative
+          content based on technical evaluation and
+          stakeholder feedback.
+
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- ==================== GENAI DESIGN ==================== -->
+
+    <section>
+
+      <h2>Context-Aware Generative AI Design</h2>
+
+      <p>
+        The core design separated quantitative business
+        analytics from natural-language interpretation.
+      </p>
+
+      <p>
+        Structured data processing established the
+        underlying device metrics, while the large
+        language model transformed those inputs into
+        concise narratives suitable for business users.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Deterministic Business Analytics</h3>
+
+          <p>
+            Extracts measurable device information,
+            service-contract status, usage indicators
+            and customer-related statistics from
+            enterprise data sources.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Contextual Input Preparation</h3>
+
+          <p>
+            Provides the generation component with
+            relevant device-specific information
+            rather than requesting unrestricted
+            general-purpose responses.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>LLM-Based Interpretation</h3>
+
+          <p>
+            Converts structured analytical information
+            into understandable language, highlighting
+            relevant observations and business implications.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Business-Oriented Communication</h3>
+
+          <p>
+            Presents concise narratives designed for
+            non-technical users, focusing on information
+            that supports operational decisions.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p style="margin-top: 18px;">
+
+        This approach uses the LLM primarily as an
+        interpretation and communication layer,
+        while the underlying enterprise data remains
+        the source of the quantitative business facts.
+
+      </p>
+
+    </section>
+
+    <!-- ==================== PLATFORM CAPABILITIES ==================== -->
+
+    <section>
+
+      <h2>Business-Facing Solution Capabilities</h2>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Device Health Intelligence</h3>
+
+          <p>
+            Translates equipment-health indicators
+            and usage information into understandable
+            summaries that support service prioritisation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Warranty Intelligence</h3>
+
+          <p>
+            Highlights warranty status and upcoming
+            expiry information, enabling stakeholders
+            to identify relevant contract-related actions.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>AMC Contract Visibility</h3>
+
+          <p>
+            Summarises Annual Maintenance Contract
+            coverage and related service information
+            to support operational and commercial decisions.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Customer Satisfaction Insights</h3>
+
+          <p>
+            Highlights customer satisfaction indicators
+            that may require proactive engagement
+            or further investigation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Contextual Natural Language Generation</h3>
+
+          <p>
+            Produces concise device-specific narratives
+            based on available analytical information
+            and business context.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Embedded Business Intelligence</h3>
+
+          <p>
+            Makes AI-generated explanations available
+            within Power BI dashboard interactions,
+            reducing the need to switch between applications.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== BUSINESS WORKFLOW ==================== -->
+
+    <section>
+
+      <h2>Data-to-Decision Workflow</h2>
+
+      <ol>
+
+        <li>
+
+          <strong>Retrieve Enterprise Data:</strong>
+
+          Collect relevant healthcare equipment data,
+          warranty information, service-contract details,
+          device-health metrics and customer indicators.
+
+        </li>
+
+        <li>
+
+          <strong>Prepare &amp; Consolidate Information:</strong>
+
+          Standardise available data and organise
+          relevant information at the device level.
+
+        </li>
+
+        <li>
+
+          <strong>Extract Descriptive Insights:</strong>
+
+          Identify important device characteristics,
+          service requirements, contract information
+          and customer-related observations.
+
+        </li>
+
+        <li>
+
+          <strong>Construct LLM Context:</strong>
+
+          Organise the relevant analytical information
+          into inputs suitable for contextual natural
+          language generation.
+
+        </li>
+
+        <li>
+
+          <strong>Generate Natural-Language Narratives:</strong>
+
+          Convert the prepared analytical information
+          into concise, readable and business-oriented
+          device summaries.
+
+        </li>
+
+        <li>
+
+          <strong>Integrate with Power BI:</strong>
+
+          Associate the generated insights with
+          relevant dashboard data points and
+          device-level reporting context.
+
+        </li>
+
+        <li>
+
+          <strong>Deliver Contextual Intelligence:</strong>
+
+          Allow business users to access relevant
+          natural-language explanations by hovering
+          over dashboard data points.
+
+        </li>
+
+        <li>
+
+          <strong>Support Operational Decisions:</strong>
+
+          Enable stakeholders to prioritise servicing,
+          investigate customer concerns and review
+          contract-related actions.
+
+        </li>
+
+      </ol>
+
+    </section>
+
+    <!-- ==================== ILLUSTRATIVE EXAMPLE ==================== -->
+
+    <section>
+
+      <h2>Illustrative Business User Experience</h2>
+
+      <p>
+        Instead of asking users to independently
+        interpret multiple technical indicators,
+        the solution presents a contextual explanation
+        alongside the underlying device information.
+      </p>
+
+      <div class="example-panel">
+
+        <div class="example-heading">
+
+          <h3>Healthcare Device Intelligence</h3>
+
+          <span class="example-tag">
+            Illustrative Example
+          </span>
+
+        </div>
+
+        <div class="example-data">
+
+          <div class="data-item">
+
+            <span>Equipment</span>
+
+            <strong>MRI Scanner</strong>
+
+          </div>
+
+          <div class="data-item">
+
+            <span>Device Health</span>
+
+            <strong>Attention Required</strong>
+
+          </div>
+
+          <div class="data-item">
+
+            <span>Warranty Expiry</span>
+
+            <strong>30 Days</strong>
+
+          </div>
+
+          <div class="data-item">
+
+            <span>AMC Coverage</span>
+
+            <strong>Active</strong>
+
+          </div>
+
+          <div class="data-item">
+
+            <span>Customer Satisfaction</span>
+
+            <strong>Below Target</strong>
+
+          </div>
+
+          <div class="data-item">
+
+            <span>Usage</span>
+
+            <strong>High</strong>
+
+          </div>
+
+        </div>
+
+        <div class="generated-insight">
+
+          <h3>AI-Generated Business Insight</h3>
+
+          <p>
+
+            The MRI scanner is experiencing high utilisation
+            and its device-health indicators require further
+            review. The warranty expires in 30 days, while
+            AMC coverage remains active. Customer satisfaction
+            is below the expected target.
+
+            Consider prioritising a service assessment,
+            reviewing warranty renewal options and contacting
+            the customer to understand any outstanding concerns.
+
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="note">
+        This example uses fictional device information
+        to demonstrate the intended business-user
+        experience. It is not actual customer data,
+        an original dashboard screenshot or a recorded
+        production-generated response.
+      </p>
+
+    </section>
+
+    <!-- ==================== DESIGN DECISIONS ==================== -->
+
+    <section>
+
+      <h2>Key Technical Design Decisions</h2>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Structured Analytics Before Generation</h3>
+
+          <p>
+            Established the relevant business metrics
+            through data-processing workflows before
+            passing contextual information to the LLM,
+            reducing reliance on unsupported generation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Contextual Rather Than Generic Generation</h3>
+
+          <p>
+            Focused the natural-language generation
+            process on device-specific analytical
+            information to improve business relevance.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Embedded AI over Standalone Applications</h3>
+
+          <p>
+            Integrated generated insights into
+            existing Power BI dashboards instead of
+            requiring stakeholders to adopt a
+            separate AI application.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Actionability over Technical Complexity</h3>
+
+          <p>
+            Prioritised understandable, business-oriented
+            narratives over lengthy explanations
+            of underlying analytical techniques.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Separation of Analytics &amp; Communication</h3>
+
+          <p>
+            Used structured analytical processing
+            to establish business facts and the
+            LLM to communicate their relevance
+            in natural language.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Stakeholder-Driven Refinement</h3>
+
+          <p>
+            Refined narrative length, contextual
+            relevance and actionable content through
+            iterative technical tuning and user feedback.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== BUSINESS IMPACT ==================== -->
+
+    <section>
+
+      <h2>Operational Results &amp; Business Impact</h2>
+
+      <p>
+        The solution was designed to improve the
+        accessibility and operational usefulness
+        of enterprise healthcare device analytics,
+        rather than simply introduce another reporting layer.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <span class="metric">40%</span>
+
+          <span class="label">
+            Reduction in meetings and follow-ups
+          </span>
+
+          <p>
+            Reported reduction in time spent on
+            meetings, clarification requests
+            and operational coordination.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">100%</span>
+
+          <span class="label">
+            Device-status traceability
+          </span>
+
+          <p>
+            Reported traceability of device status
+            across warranty and AMC contracts
+            within the covered reporting scope.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Improved Operational Actionability</h3>
+
+          <p>
+            Enabled non-technical stakeholders
+            to interpret device information
+            and identify relevant operational
+            priorities more efficiently.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Proactive Customer Engagement</h3>
+
+          <p>
+            Helped stakeholders identify customer
+            satisfaction concerns and opportunities
+            for proactive corrective engagement.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Reduced Technical Dependency</h3>
+
+          <p>
+            Reduced the need for repeated
+            explanations of complex device
+            analytics by technical teams.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Improved Asset Visibility</h3>
+
+          <p>
+            Consolidated relevant device-health,
+            warranty and contract information
+            into accessible business intelligence.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="impact-box">
+
+        <h3>Business Value</h3>
+
+        <p>
+          By embedding Generative AI within an existing
+          business intelligence application, the solution
+          helped transform technical device analytics
+          into operationally relevant information.
+        </p>
+
+        <p>
+          The project reported a
+          <strong>40% reduction in coordination time</strong>
+          and <strong>100% device-status traceability</strong>
+          across the covered warranty and AMC reporting scope,
+          while supporting more proactive servicing
+          and customer engagement.
+        </p>
+
+      </div>
+
+      <p class="note">
+        The quantitative outcomes reflect the reported
+        project results. Device-status traceability
+        refers to the covered reporting scope, not
+        guaranteed data completeness across all
+        enterprise healthcare equipment.
+      </p>
+
+    </section>
+
+    <!-- ==================== STAKEHOLDER DELIVERY ==================== -->
+
+    <section>
+
+      <h2>Business Workflow Integration &amp; Stakeholder Value</h2>
+
+      <p>
+        A key aspect of the solution was delivering
+        Generative AI capabilities directly within
+        existing operational tools, rather than
+        expecting users to adapt their workflows
+        around a separate technology platform.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Healthcare Operations Teams</h3>
+
+          <p>
+            Accessed understandable device-health
+            and usage insights to support
+            operational prioritisation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Service Management Teams</h3>
+
+          <p>
+            Gained contextual visibility into
+            device servicing requirements,
+            maintenance coverage and contract information.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Commercial Stakeholders</h3>
+
+          <p>
+            Used warranty and AMC-related insights
+            to identify potential renewal and
+            customer-engagement opportunities.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Non-Technical Business Users</h3>
+
+          <p>
+            Consumed natural-language explanations
+            without requiring detailed knowledge
+            of the underlying data-processing
+            or analytical techniques.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p style="margin-top: 18px;">
+
+        The solution demonstrates how enterprise AI
+        can be integrated into established workflows,
+        making technical capabilities accessible
+        at the point where business decisions occur.
+
+      </p>
+
+    </section>
+
+    <!-- ==================== ENGINEERING CHALLENGES ==================== -->
+
+    <section>
+
+      <h2>Engineering Challenges &amp; Trade-offs</h2>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Fragmented Enterprise Data</h3>
+
+          <p>
+            Device, contract and customer information
+            originated from multiple sources,
+            including inconsistent legacy datasets.
+          </p>
+
+          <p>
+            Addressed through data preparation,
+            standardisation and consistent
+            analytical input construction.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>LLM Output Accuracy</h3>
+
+          <p>
+            Generated narratives needed to remain
+            consistent with the underlying device
+            information and avoid misleading
+            business interpretations.
+          </p>
+
+          <p>
+            Addressed through contextual input
+            preparation and iterative evaluation
+            of generated narratives.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Contextual Relevance</h3>
+
+          <p>
+            Different devices and operational
+            scenarios required different information
+            to be emphasised in the generated summaries.
+          </p>
+
+          <p>
+            Refined the generation process to
+            improve device-specific relevance.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Power BI Integration</h3>
+
+          <p>
+            AI-generated insights needed to fit
+            naturally within existing dashboard
+            interactions and reporting conventions.
+          </p>
+
+          <p>
+            Integrated narratives with relevant
+            dashboard data points through
+            hover-based contextual delivery.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Brevity versus Actionability</h3>
+
+          <p>
+            Excessively detailed narratives could
+            overwhelm users, while overly brief
+            explanations could omit important context.
+          </p>
+
+          <p>
+            Balanced summary length and actionable
+            depth through iterative refinement.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Stakeholder Adoption</h3>
+
+          <p>
+            Generated insights needed to align with
+            how business users understood device
+            performance and service requirements.
+          </p>
+
+          <p>
+            Used stakeholder feedback to refine
+            communication style and operational relevance.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== TECHNOLOGY STACK ==================== -->
+
+    <section>
+
+      <h2>Engineering Stack &amp; Technical Capabilities</h2>
+
+      <div class="tech-list">
+
+        <div class="tech-item">
+
+          <strong>Software Engineering:</strong>
+
+          Python, workflow development,
+          component integration and
+          solution engineering.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Generative AI:</strong>
+
+          OpenAI, large language models,
+          natural language generation and
+          contextual summarisation.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Natural Language Processing:</strong>
+
+          Hugging Face Transformers,
+          contextual narrative generation
+          and natural-language processing.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Data Engineering:</strong>
+
+          SQL, pandas, NumPy,
+          enterprise data integration,
+          data preparation and standardisation.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>LLM Context Engineering:</strong>
+
+          Structured analytical inputs,
+          device-specific context preparation
+          and iterative generation refinement.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Enterprise Application Integration:</strong>
+
+          Power BI, contextual dashboard insights
+          and hover-based narrative delivery.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Legacy System Integration:</strong>
+
+          Excel-based data sources and
+          integration with existing
+          enterprise reporting workflows.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>AI Quality Evaluation:</strong>
+
+          Contextual relevance, narrative accuracy,
+          readability and actionable information.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Business-Facing Solution Delivery:</strong>
+
+          Requirements gathering, technical scoping,
+          solution architecture, hands-on implementation,
+          stakeholder feedback and workflow integration.
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== FUTURE ENHANCEMENTS ==================== -->
+
+    <section>
+
+      <h2>Future Engineering Opportunities</h2>
+
+      <p>
+        The embedded natural-language intelligence
+        capability provides a foundation for further
+        Generative AI integration within healthcare
+        service operations.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Retrieval-Augmented Generation</h3>
+
+          <p>
+            Extend contextual generation with
+            authorised retrieval from equipment
+            manuals, service documentation and
+            relevant technical knowledge sources.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Automated LLM Evaluation</h3>
+
+          <p>
+            Establish systematic evaluation of
+            factual consistency, contextual relevance,
+            narrative quality and generation reliability.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Conversational Business Intelligence</h3>
+
+          <p>
+            Extend embedded summaries towards
+            interactive natural-language questions
+            over authorised enterprise device data.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Operational Workflow Automation</h3>
+
+          <p>
+            Explore integration with service-management
+            workflows to support task creation,
+            prioritisation and customer follow-ups
+            subject to appropriate approvals.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Enterprise AI Observability</h3>
+
+          <p>
+            Introduce monitoring for generation
+            latency, model usage, operational costs
+            and narrative-quality indicators.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Additional Equipment Categories</h3>
+
+          <p>
+            Extend the architecture to additional
+            healthcare equipment categories
+            and related operational use cases.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="note">
+        These represent proposed engineering opportunities,
+        not completed project capabilities.
+      </p>
+
+    </section>
+
+    <!-- ==================== DELIVERY SUMMARY ==================== -->
+
+    <section>
+
+      <h2>End-to-End Engineering Delivery Summary</h2>
+
+      <p>
+        This project demonstrates the ability to
+        translate a complex enterprise business problem
+        into an integrated Generative AI solution,
+        connecting hands-on technical engineering
+        with stakeholder requirements and existing
+        operational applications.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Discover</h3>
+
+          <p>
+            Understand business-user requirements
+            and identify barriers to interpreting
+            complex healthcare device analytics.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Design</h3>
+
+          <p>
+            Translate operational requirements
+            into an integrated Generative AI
+            solution architecture.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Engineer</h3>
+
+          <p>
+            Develop enterprise data workflows,
+            descriptive analytics and
+            LLM-based natural language generation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Integrate</h3>
+
+          <p>
+            Embed AI-generated narratives within
+            existing Power BI dashboard
+            interactions and reporting workflows.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Validate &amp; Iterate</h3>
+
+          <p>
+            Refine contextual relevance,
+            narrative accuracy and business
+            actionability through technical
+            evaluation and stakeholder feedback.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Deliver Business Value</h3>
+
+          <p>
+            Reduce operational coordination effort,
+            improve asset visibility and make
+            enterprise intelligence more accessible
+            to business decision-makers.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p style="margin-top: 18px;">
+
+        Although my designation was Senior Data Scientist,
+        the responsibilities extended across Generative AI
+        engineering, stakeholder engagement, solution
+        architecture, enterprise integration and
+        business-facing technical delivery.
+
+      </p>
+
+      <p>
+
+        This experience contributed directly to the
+        engineering foundation for my subsequent work
+        in Forward Deployed AI Engineering, particularly
+        the integration of AI capabilities into
+        established enterprise business workflows.
+
+      </p>
+
+    </section>
+
+    <!-- ==================== RESPONSIBLE AI NOTE ==================== -->
+
+    <footer class="footer-note">
+
+      <strong>Responsible AI &amp; Decision-Support Note:</strong>
+
+      The solution supports healthcare equipment service
+      operations, contract management and business
+      decision-making. It is not a clinical diagnosis
+      or patient-treatment system.
+
+      AI-generated narratives interpret available
+      enterprise information and should be reviewed
+      against the underlying business data when making
+      consequential operational decisions.
+
+      The architecture is a logical representation,
+      illustrative examples use fictional information,
+      and proposed future capabilities are distinguished
+      from implemented project features.
+
+    </footer>
+
+    <!-- ==================== FOOTER ==================== -->
+
+    <div class="footer">
+
+      Manish Saroha |
+      C5i |
+      Enterprise Generative AI &amp; Solution Engineering |
+      Healthcare Device Intelligence Case Study
+
     </div>
+
+  </main>
+
 </body>
 </html>
