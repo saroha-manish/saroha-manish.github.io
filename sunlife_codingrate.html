@@ -1,12 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AdvisorFit recruitment decision-support case study: propensity modelling, recruiter-assistance agent workflows and candidate PDF reports." />
-  <title>AdvisorFit — AI-Powered Recruitment Intelligence</title>
+
+  <meta
+    name="description"
+    content="AdvisorFit — Forward Deployed AI Engineering case study covering stakeholder discovery, solution architecture, enterprise integration, agentic AI workflows, pilot deployment and business impact."
+  />
+
+  <title>AdvisorFit — Forward Deployed AI Engineering Case Study</title>
 
   <style>
+
     * {
       margin: 0;
       padding: 0;
@@ -38,7 +46,7 @@
     }
 
     .subtitle {
-      max-width: 900px;
+      max-width: 950px;
       margin-bottom: 18px;
       color: #4b5563;
       font-size: 17px;
@@ -48,6 +56,17 @@
       margin-bottom: 18px;
       color: #4b5563;
       font-size: 15px;
+    }
+
+    .role-tag {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 6px 14px;
+      background: #003b5c;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
     }
 
     .status {
@@ -174,6 +193,67 @@
       color: #fff;
     }
 
+    .architecture {
+      max-width: 850px;
+      margin: 24px auto;
+    }
+
+    .architecture-node {
+      padding: 18px;
+      background: #fff;
+      border: 2px solid #003b5c;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .architecture-node h3 {
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+
+    .architecture-node p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    .architecture-node.highlight {
+      background: #003b5c;
+      border-color: #003b5c;
+    }
+
+    .architecture-node.highlight h3 {
+      color: #febe10;
+    }
+
+    .architecture-node.highlight p {
+      color: #fff;
+    }
+
+    .architecture-node.output {
+      background: #fff8db;
+      border-color: #febe10;
+    }
+
+    .architecture-arrow {
+      color: #003b5c;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .architecture-branch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .note {
+      margin-top: 18px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
     .footer-note {
       padding: 18px;
       background: #fff8db;
@@ -183,7 +263,17 @@
       font-size: 15px;
     }
 
+    .footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
     @media (max-width: 768px) {
+
       .container {
         margin: 16px;
         padding: 22px;
@@ -202,406 +292,1363 @@
       }
 
       .grid,
-      .tech-list {
+      .tech-list,
+      .architecture-branch {
         grid-template-columns: 1fr;
       }
+
     }
+
   </style>
+
 </head>
 
 <body>
+
   <main class="container">
+
+    <!-- ==================== HEADER ==================== -->
+
     <header>
-      <h1>AdvisorFit — AI-Powered Recruitment Intelligence</h1>
 
+      <div class="role-tag">
+        Forward Deployed AI Engineering
+      </div>
 
+      <h1>
+        AdvisorFit — Enterprise AI Recruitment Intelligence
+      </h1>
+
+      <p class="subtitle">
+        Transforming a complex recruitment business problem into an
+        integrated AI-powered decision-support platform through
+        stakeholder discovery, hands-on software engineering,
+        enterprise data integration and agentic AI workflows.
+      </p>
+
+      <p class="author">
+        <strong>Manish Saroha</strong> |
+        Sun Life Global Solutions |
+        Forward Deployed Engineer — AI
+      </p>
 
       <div class="status">
         <strong>Current status:</strong> Pilot.
-        <strong>Production rollout:</strong> Planned for January 2027.
+        <br />
+        <strong>Production rollout:</strong>
+        Planned for January 2027.
       </div>
+
     </header>
 
-    <section>
-      <h2>Project Overview</h2>
-
-      <p>
-        Independently built <strong>AdvisorFit</strong> using
-        <strong>15,150 historical applications</strong>, owning
-        stakeholder requirements, engineering implementation and
-        pilot delivery.
-      </p>
-
-      <p>
-        The platform helps Recruit Managers prioritise candidates
-        using propensity scores and actionable reports. A
-        recruiter-assistance agent combines candidate profiles and
-        model scores to highlight strengths, concerns and suggested
-        interview questions before the interview call.
-      </p>
-
-      <p>
-        Candidate-scoring, PDF generation and delivery are integrated
-        into agent workflows. The final output is a
-        <strong>candidate-specific PDF report</strong> delivered to
-        the respective Recruit Manager for review and interview
-        preparation.
-      </p>
-    </section>
+    <!-- ==================== EXECUTIVE SUMMARY ==================== -->
 
     <section>
-      <h2>Business Problem</h2>
+
+      <h2>Executive Summary</h2>
 
       <p>
-        Recruit Managers needed to review application information,
-        speak with candidates and reach a hiring decision. They needed
-        a consistent way to prioritise conversations and identify
-        relevant questions before each interview.
+        Independently architected and engineered
+        <strong>AdvisorFit</strong>, an enterprise AI-powered
+        recruitment decision-support platform, owning the solution
+        lifecycle from stakeholder requirements and technical
+        problem scoping to architecture, implementation,
+        enterprise integration and pilot delivery.
       </p>
 
       <p>
-        AdvisorFit brings candidate information, predicted
-        top-performer propensity and interview guidance into one
-        report, helping managers focus their review and candidate
-        conversations.
+        The solution combines enterprise data pipelines,
+        predictive machine learning, AI agents and automated
+        document-generation workflows to deliver actionable
+        candidate intelligence directly to Recruit Managers.
       </p>
-    </section>
 
-    <section>
-      <h2>My Contribution</h2>
-
-      <ul>
-        <li>
-          <strong>End-to-End Ownership:</strong>
-          Independently owned stakeholder requirements, engineering
-          implementation and pilot delivery.
-        </li>
-
-        <li>
-          <strong>Data Engineering:</strong>
-          Developed SQL pipelines integrating candidate profiles,
-          employment, education, relationships and free-text
-          responses into consistent recruitment-stage inputs.
-        </li>
-
-        <li>
-          <strong>Model Development:</strong>
-          Evaluated CatBoost and XGBoost to generate propensity
-          scores and rank candidates.
-        </li>
-
-        <li>
-          <strong>Agent Development:</strong>
-          Built a recruiter-assistance agent combining candidate
-          profiles and propensity scores to highlight strengths,
-          concerns and suggested interview questions.
-        </li>
-
-        <li>
-          <strong>Tool Integration and Reporting:</strong>
-          Integrated candidate scoring, PDF generation and report
-          delivery into agent workflows.
-        </li>
-
-        <li>
-          <strong>Business Validation:</strong>
-          Assessed score rankings against sales and retention
-          outcomes and developed a scenario-based AFYP business case.
-        </li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Key Capabilities</h2>
+      <p>
+        Built using <strong>15,150 historical applications</strong>,
+        AdvisorFit helps recruitment teams prioritise candidates,
+        understand candidate profiles and prepare targeted
+        interview questions within their existing operational
+        workflows.
+      </p>
 
       <div class="grid">
-        <div class="card">
-          <h3>Candidate Propensity Scoring</h3>
-          <p>
-            Uses recruitment-stage information to estimate a
-            candidate’s likelihood of becoming a top-performing
-            advisor.
-          </p>
-        </div>
 
         <div class="card">
-          <h3>Decile Ranking</h3>
+          <span class="metric">15,150</span>
+          <span class="label">Historical applications</span>
           <p>
-            Groups candidates by model score to support
-            prioritisation of recruitment conversations.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Recruiter-Assistance Agent</h3>
-          <p>
-            Combines candidate profiles and model scores to
-            highlight strengths, concerns and interview questions.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Candidate PDF Reports</h3>
-          <p>
-            Presents candidate information, scores and interview
-            guidance in a PDF delivered to the respective
-            Recruit Manager.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Recruitment-Stage Inputs</h3>
-          <p>
-            Integrates profile, employment, education, relationship
-            and free-text data while excluding post-hire outcomes
-            from scoring inputs.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Business Outcome Analysis</h3>
-          <p>
-            Assesses rankings against 90-day sales, 12-month AFYP
-            and 13-month retention.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Candidate-to-Report Workflow</h2>
-
-      <ol>
-        <li>
-          <strong>Prepare Candidate Data:</strong>
-          Integrate recruitment-stage information through SQL
-          pipelines. Insufficient candidate data can prevent
-          report generation.
-        </li>
-
-        <li>
-          <strong>Generate Candidate Scores:</strong>
-          Use the propensity model to produce candidate scores
-          and decile rankings.
-        </li>
-
-        <li>
-          <strong>Generate Interview Guidance:</strong>
-          Combine candidate profiles and scores through the
-          recruiter-assistance agent to highlight strengths,
-          concerns and suggested interview questions.
-        </li>
-
-        <li>
-          <strong>Create the PDF:</strong>
-          Assemble candidate information, model outputs and
-          interview guidance into a candidate-specific PDF.
-        </li>
-
-        <li>
-          <strong>Deliver for Manager Review:</strong>
-          Deliver the generated report to the respective
-          Recruit Manager before the interview.
-        </li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>Pilot Operating Results</h2>
-
-      <div class="grid">
-        <div class="card">
-          <span class="metric">~100</span>
-          <span class="label">Candidate reports per month</span>
-          <p>
-            Approximate PDF report volume during the pilot.
-          </p>
-        </div>
-
-        <div class="card">
-          <span class="metric">~3 minutes</span>
-          <span class="label">Processing time per report</span>
-          <p>
-            Approximate time for candidate scoring and report
-            generation.
-          </p>
-        </div>
-
-        <div class="card">
-          <span class="metric">95%</span>
-          <span class="label">Report-generation rate</span>
-          <p>
-            Reports are generated for approximately 95% of
-            attempted candidates. Insufficient candidate data
-            blocks the remaining 5%.
+            Dataset used for predictive modelling and
+            recruitment intelligence.
           </p>
         </div>
 
         <div class="card">
           <span class="metric">~2 hours</span>
-          <span class="label">Reported saving per candidate</span>
+          <span class="label">Time saved per candidate</span>
           <p>
-            Pilot managers report this approximate saving across
-            preparation, interviewing and decision-making.
+            Approximate saving reported by pilot managers.
           </p>
         </div>
+
+        <div class="card">
+          <span class="metric">2.04&times;</span>
+          <span class="label">Historical predictive lift</span>
+          <p>
+            Top-decile performance relative to the baseline.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="metric">CAD 37M</span>
+          <span class="label">Potential AFYP opportunity</span>
+          <p>
+            Projected business uplift through scenario modelling.
+          </p>
+        </div>
+
       </div>
 
-      <p style="margin-top: 18px;">
-        Time savings are based on pilot-manager feedback.
-        The 95% figure measures report generation, not independently
-        measured delivery reliability.
-      </p>
     </section>
 
+    <!-- ==================== BUSINESS DISCOVERY ==================== -->
+
     <section>
-      <h2>Historical Model Evaluation</h2>
+
+      <h2>Stakeholder Discovery &amp; Business Problem</h2>
 
       <p>
-        Evaluated <strong>CatBoost and XGBoost</strong>.
-        In the historical evaluation, the highest-scoring decile
-        had a higher top-performer rate than the overall baseline.
+        Recruit Managers needed to review candidate applications,
+        understand candidate backgrounds, conduct interviews and
+        make informed recruitment decisions.
+      </p>
+
+      <p>
+        The challenge was not simply to build a predictive model,
+        but to translate complex candidate information into
+        actionable intelligence that could be consumed directly
+        within the recruitment process.
+      </p>
+
+      <p>
+        Working with business stakeholders, I translated
+        operational requirements into a technical solution
+        focused on the following objectives:
+      </p>
+
+      <ul>
+
+        <li>
+          Reduce the manual effort required to review
+          candidate applications.
+        </li>
+
+        <li>
+          Provide consistent and actionable candidate insights
+          before interviews.
+        </li>
+
+        <li>
+          Help Recruit Managers prioritise candidates using
+          predictive intelligence.
+        </li>
+
+        <li>
+          Integrate AI-generated guidance into existing
+          recruitment workflows.
+        </li>
+
+        <li>
+          Quantify potential business value using historical
+          sales and retention outcomes.
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- ==================== MY ROLE ==================== -->
+
+    <section>
+
+      <h2>My Role &amp; Engineering Ownership</h2>
+
+      <p>
+        As a Forward Deployed AI Engineer, I operated at the
+        intersection of business stakeholders, software
+        engineering, applied AI and enterprise solution delivery.
+      </p>
+
+      <p>
+        I independently owned the technical implementation
+        of AdvisorFit, translating business requirements into
+        an integrated and operational AI solution.
       </p>
 
       <div class="grid">
+
         <div class="card">
+
+          <h3>Stakeholder Engagement</h3>
+
+          <p>
+            Worked with business stakeholders to understand
+            recruitment challenges, define solution requirements
+            and align technical delivery with operational
+            objectives.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Technical Problem Scoping</h3>
+
+          <p>
+            Translated business requirements into data inputs,
+            predictive capabilities, AI-agent workflows and
+            actionable reporting outputs.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Solution Architecture</h3>
+
+          <p>
+            Designed the logical end-to-end architecture
+            connecting enterprise data, machine learning,
+            AI-agent capabilities and report delivery.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Hands-on Engineering</h3>
+
+          <p>
+            Independently implemented data pipelines,
+            predictive components, agent workflows and
+            automated document-generation capabilities.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Enterprise Integration</h3>
+
+          <p>
+            Integrated candidate scoring, AI-generated insights
+            and document delivery into existing recruitment
+            operations.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Pilot Delivery &amp; Validation</h3>
+
+          <p>
+            Delivered the solution to business users during
+            the pilot and assessed operating metrics,
+            stakeholder feedback and potential business value.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== SOLUTION ARCHITECTURE ==================== -->
+
+    <section>
+
+      <h2>End-to-End Solution Architecture</h2>
+
+      <p>
+        AdvisorFit was engineered as an integrated AI
+        decision-support workflow rather than a standalone
+        machine learning model.
+      </p>
+
+      <p>
+        The architecture connects recruitment-stage enterprise
+        data, predictive intelligence and AI-agent capabilities
+        to deliver a candidate-specific business output.
+      </p>
+
+      <div class="architecture">
+
+        <div class="architecture-node">
+
+          <h3>Enterprise Recruitment Data</h3>
+
+          <p>
+            Candidate profiles | Employment | Education |
+            Relationships | Free-text responses
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node">
+
+          <h3>Data Integration &amp; Preparation</h3>
+
+          <p>
+            SQL pipelines | Data validation |
+            Feature preparation | Leakage prevention
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-branch">
+
+          <div class="architecture-node">
+
+            <h3>Predictive ML Component</h3>
+
+            <p>
+              Candidate propensity scores,
+              decile rankings and predictive intelligence.
+            </p>
+
+          </div>
+
+          <div class="architecture-node">
+
+            <h3>Candidate Context</h3>
+
+            <p>
+              Structured profiles, professional
+              backgrounds and recruitment-stage information.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node highlight">
+
+          <h3>Recruiter-Assistance AI Agent</h3>
+
+          <p>
+            Contextual candidate analysis |
+            Strengths and concerns |
+            Suggested interview questions |
+            Integrated tool workflows
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node">
+
+          <h3>Document Generation &amp; Delivery</h3>
+
+          <p>
+            Candidate-specific PDF generation
+            and delivery to the respective Recruit Manager.
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node output">
+
+          <h3>Business User — Recruit Manager</h3>
+
+          <p>
+            Interview preparation |
+            Candidate prioritisation |
+            Human-led recruitment decisions
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="note">
+        The diagram represents the logical solution architecture
+        and implemented business workflow rather than
+        confidential infrastructure or deployment topology.
+      </p>
+
+    </section>
+
+    <!-- ==================== ENGINEERING IMPLEMENTATION ==================== -->
+
+    <section>
+
+      <h2>Engineering Implementation</h2>
+
+      <ul>
+
+        <li>
+
+          <strong>Enterprise Data Integration:</strong>
+
+          Developed SQL pipelines integrating candidate profiles,
+          employment, education, relationships and free-text
+          responses into consistent recruitment-stage inputs.
+
+        </li>
+
+        <li>
+
+          <strong>Data Validation &amp; Feature Engineering:</strong>
+
+          Prepared model-ready inputs while excluding post-hire
+          outcomes from predictive features to prevent
+          target leakage.
+
+        </li>
+
+        <li>
+
+          <strong>Predictive Intelligence:</strong>
+
+          Evaluated CatBoost and XGBoost to generate
+          candidate propensity scores and decile rankings.
+
+        </li>
+
+        <li>
+
+          <strong>Agentic AI Engineering:</strong>
+
+          Built a recruiter-assistance AI agent combining
+          candidate profiles and predictive scores to generate
+          contextual candidate insights and interview guidance.
+
+        </li>
+
+        <li>
+
+          <strong>Tool Integration:</strong>
+
+          Integrated candidate-scoring capabilities,
+          PDF generation and report delivery into
+          coordinated agent workflows.
+
+        </li>
+
+        <li>
+
+          <strong>Business Workflow Integration:</strong>
+
+          Delivered candidate-specific reports directly
+          to Recruit Managers, enabling AI-generated insights
+          to be consumed within the existing recruitment process.
+
+        </li>
+
+        <li>
+
+          <strong>Technical &amp; Business Validation:</strong>
+
+          Evaluated predictive performance, report-generation
+          coverage, operational processing time and the
+          relationship between rankings and business outcomes.
+
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- ==================== PLATFORM CAPABILITIES ==================== -->
+
+    <section>
+
+      <h2>Business-Facing Platform Capabilities</h2>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Candidate Intelligence</h3>
+
+          <p>
+            Consolidates candidate information into a
+            consistent profile that supports efficient
+            recruitment-stage analysis.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Predictive Scoring</h3>
+
+          <p>
+            Estimates a candidate's propensity to become
+            a top-performing advisor using recruitment-stage
+            information.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Candidate Prioritisation</h3>
+
+          <p>
+            Uses model scores and decile rankings to
+            support prioritisation of recruitment conversations.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Recruiter-Assistance Agent</h3>
+
+          <p>
+            Combines candidate profiles and predictive
+            intelligence to highlight strengths, concerns
+            and suggested interview questions.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Automated Document Generation</h3>
+
+          <p>
+            Generates candidate-specific PDF reports
+            containing predictive insights and actionable
+            interview guidance.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Enterprise Workflow Delivery</h3>
+
+          <p>
+            Delivers generated reports to the respective
+            Recruit Managers for review and interview preparation.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== AGENT WORKFLOW ==================== -->
+
+    <section>
+
+      <h2>Integrated Agentic AI Workflow</h2>
+
+      <p>
+        The recruiter-assistance agent connects predictive
+        intelligence with contextual candidate analysis,
+        transforming technical outputs into actionable
+        business guidance.
+      </p>
+
+      <ol>
+
+        <li>
+
+          <strong>Candidate Data Preparation:</strong>
+
+          Retrieve and consolidate relevant recruitment-stage
+          information through enterprise data pipelines.
+
+        </li>
+
+        <li>
+
+          <strong>Input Validation:</strong>
+
+          Prepare available candidate information.
+          Insufficient candidate data may prevent successful
+          report generation.
+
+        </li>
+
+        <li>
+
+          <strong>Predictive Model Inference:</strong>
+
+          Generate candidate propensity scores and
+          decile rankings using the predictive ML component.
+
+        </li>
+
+        <li>
+
+          <strong>Contextual AI Analysis:</strong>
+
+          Combine predictive outputs with candidate profiles
+          to identify relevant strengths, concerns and
+          areas requiring further discussion.
+
+        </li>
+
+        <li>
+
+          <strong>Interview Guidance Generation:</strong>
+
+          Generate suggested interview questions and
+          contextual insights to support Recruit Managers.
+
+        </li>
+
+        <li>
+
+          <strong>Automated PDF Generation:</strong>
+
+          Assemble candidate information, predictive outputs
+          and AI-generated guidance into a candidate-specific
+          document.
+
+        </li>
+
+        <li>
+
+          <strong>Business Workflow Delivery:</strong>
+
+          Deliver the generated report to the respective
+          Recruit Manager before the interview.
+
+        </li>
+
+        <li>
+
+          <strong>Human-Led Decision-Making:</strong>
+
+          Recruit Managers use the report as a
+          decision-support tool while retaining responsibility
+          for recruitment decisions.
+
+        </li>
+
+      </ol>
+
+    </section>
+
+    <!-- ==================== TECHNICAL DESIGN DECISIONS ==================== -->
+
+    <section>
+
+      <h2>Key Technical Design Decisions</h2>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Hybrid AI Architecture</h3>
+
+          <p>
+            Combined predictive machine learning with
+            agentic AI rather than relying on a language
+            model alone for candidate propensity estimation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Separation of Responsibilities</h3>
+
+          <p>
+            The predictive component generates candidate
+            scores, while the AI agent contextualises
+            candidate information and produces interview guidance.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Business-First Output</h3>
+
+          <p>
+            Converted technical model outputs into
+            candidate-specific PDF reports that fit
+            the existing operational workflow.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Data Availability &amp; Reliability</h3>
+
+          <p>
+            Recognised candidate-data completeness as
+            a critical dependency for successful
+            report generation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Leakage Prevention</h3>
+
+          <p>
+            Used recruitment-stage information as model
+            inputs while reserving post-hire outcomes
+            for historical evaluation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Human Oversight</h3>
+
+          <p>
+            Positioned AI-generated recommendations as
+            decision-support signals rather than automated
+            recruitment decisions.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== PILOT DELIVERY ==================== -->
+
+    <section>
+
+      <h2>Pilot Deployment &amp; Operational Results</h2>
+
+      <p>
+        Delivered AdvisorFit to Recruit Managers through
+        a business-facing pilot, enabling the solution to
+        operate within actual recruitment workflows.
+      </p>
+
+      <p>
+        The pilot provided evidence of operational
+        feasibility, report-generation performance and
+        manager-reported time savings.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <span class="metric">~100</span>
+
+          <span class="label">
+            Candidate reports per month
+          </span>
+
+          <p>
+            Approximate candidate-specific PDF report
+            volume during the pilot.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">~3 minutes</span>
+
+          <span class="label">
+            Processing time per report
+          </span>
+
+          <p>
+            Approximate time required for candidate
+            scoring and report generation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">95%</span>
+
+          <span class="label">
+            Report-generation rate
+          </span>
+
+          <p>
+            Reports are generated for approximately
+            95% of attempted candidates.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">5%</span>
+
+          <span class="label">
+            Data-related limitations
+          </span>
+
+          <p>
+            Remaining attempts are blocked by
+            insufficient candidate information.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">~2 hours</span>
+
+          <span class="label">
+            Reported time saving per candidate
+          </span>
+
+          <p>
+            Pilot-manager feedback indicates approximate
+            savings across preparation, interviewing
+            and decision-making.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">Jan 2027</span>
+
+          <span class="label">
+            Planned production rollout
+          </span>
+
+          <p>
+            Progression from pilot delivery towards
+            broader enterprise deployment.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="note">
+        Time savings are based on pilot-manager feedback.
+        The 95% figure measures report-generation coverage,
+        not independently measured delivery reliability
+        or production system availability.
+      </p>
+
+    </section>
+
+    <!-- ==================== PREDICTIVE VALIDATION ==================== -->
+
+    <section>
+
+      <h2>Predictive Component Validation</h2>
+
+      <p>
+        Evaluated <strong>CatBoost and XGBoost</strong>
+        as predictive components within the broader
+        AI solution.
+      </p>
+
+      <p>
+        Historical evaluation demonstrated that candidates
+        in the highest-scoring decile had a substantially
+        higher top-performer rate than the overall baseline.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
           <span class="metric">27.8%</span>
-          <span class="label">Top-decile top-performer rate</span>
+
+          <span class="label">
+            Top-decile top-performer rate
+          </span>
+
           <p>
-            Historical top-performer rate among candidates in
-            the highest-scoring 10%.
+            Historical top-performer rate among candidates
+            in the highest-scoring 10%.
           </p>
+
         </div>
 
         <div class="card">
+
           <span class="metric">13.6%</span>
-          <span class="label">Baseline top-performer rate</span>
+
+          <span class="label">
+            Baseline top-performer rate
+          </span>
+
           <p>
-            Overall top-performer rate used as the comparison
-            baseline in the historical evaluation.
+            Overall historical top-performer rate
+            used as the comparison baseline.
           </p>
+
         </div>
 
         <div class="card">
-          <span class="metric">2.04×</span>
-          <span class="label">Top-decile lift</span>
+
+          <span class="metric">2.04&times;</span>
+
+          <span class="label">
+            Historical predictive lift
+          </span>
+
           <p>
-            The highest-scoring decile’s historical top-performer
-            rate was approximately 2.04 times the baseline.
+            The highest-scoring decile demonstrated
+            approximately twice the baseline
+            top-performer rate.
           </p>
+
         </div>
+
+      </div>
+
+      <p class="note">
+        These metrics describe historical predictive
+        performance. They do not establish realised
+        improvements in recruitment outcomes during
+        the pilot.
+      </p>
+
+    </section>
+
+    <!-- ==================== BUSINESS VALIDATION ==================== -->
+
+    <section>
+
+      <h2>Stakeholder-Facing Business Validation</h2>
+
+      <p>
+        Beyond technical model performance, evaluated
+        whether candidate rankings were relevant to
+        measurable business outcomes.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>90-Day Sales</h3>
+
+          <p>
+            Analysed relationships between candidate
+            rankings and early sales performance.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>12-Month AFYP</h3>
+
+          <p>
+            Assessed the relationship between candidate
+            rankings and annualised first-year premium.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>13-Month Retention</h3>
+
+          <p>
+            Evaluated candidate rankings against
+            longer-term advisor retention outcomes.
+          </p>
+
+        </div>
+
       </div>
 
       <p style="margin-top: 18px;">
-        These figures describe historical model performance.
-        They do not demonstrate a realised improvement in
-        recruitment outcomes during the pilot.
+
+        Used hypothesis testing and confidence intervals
+        to assess historical relationships, communicating
+        findings, assumptions and limitations to support
+        stakeholder evaluation and business decision-making.
+
       </p>
+
     </section>
 
+    <!-- ==================== BUSINESS IMPACT ==================== -->
+
     <section>
-      <h2>Business Outcome Validation</h2>
+
+      <h2>Quantified Business Opportunity</h2>
 
       <p>
-        Analysed score rankings against
-        <strong>90-day sales</strong>,
-        <strong>12-month AFYP</strong> and
-        <strong>13-month retention</strong> using hypothesis tests
-        and confidence intervals.
+        Developed a scenario-based business case to
+        quantify the potential commercial value of
+        improved candidate prioritisation.
       </p>
 
       <p>
-        Communicated findings, assumptions and limitations to help
-        stakeholders assess whether the rankings were relevant
-        to business outcomes.
-      </p>
-    </section>
-
-    <section>
-      <h2>Scenario-Based Business Case</h2>
-
-      <p>
-        Modelled a potential <strong>CAD 37M AFYP uplift</strong>
-        through what-if analysis, providing stakeholders with a
-        quantified business case and documented candidate-selection
-        assumptions.
+        Through what-if analysis, modelled a potential
+        <strong>CAD 37M AFYP uplift</strong>, providing
+        stakeholders with a quantified opportunity
+        and documented candidate-selection assumptions.
       </p>
 
       <div class="impact-box">
-        <h3>Potential Opportunity</h3>
+
+        <h3>CAD 37M Potential AFYP Uplift</h3>
+
         <p>
-          The <strong>CAD 37M AFYP uplift</strong> is a projected
-          scenario requiring pilot validation. It is not realised
+          The analysis demonstrates the potential
+          commercial opportunity associated with improved
+          candidate selection under the modelled assumptions.
+        </p>
+
+        <p>
+          This is a <strong>projected business scenario</strong>
+          requiring further validation, not realised
           revenue or an established production result.
         </p>
+
       </div>
+
     </section>
 
+    <!-- ==================== TECHNOLOGY STACK ==================== -->
+
     <section>
-      <h2>Technologies and Capabilities</h2>
+
+      <h2>Engineering Stack &amp; Capabilities</h2>
 
       <div class="tech-list">
+
         <div class="tech-item">
+
+          <strong>Software Engineering:</strong>
+
+          Python, workflow implementation, modular
+          solution design and tool integration.
+
+        </div>
+
+        <div class="tech-item">
+
           <strong>Data Engineering:</strong>
-          SQL pipelines, candidate-data integration and
-          recruitment-stage feature preparation.
+
+          SQL pipelines, candidate-data integration,
+          data preparation and input validation.
+
         </div>
 
         <div class="tech-item">
+
+          <strong>Applied AI &amp; Agentic Engineering:</strong>
+
+          Recruiter-assistance AI agent, contextual
+          analysis and integrated tool workflows.
+
+        </div>
+
+        <div class="tech-item">
+
           <strong>Machine Learning:</strong>
-          CatBoost, XGBoost, propensity modelling and decile ranking.
+
+          CatBoost, XGBoost, propensity modelling
+          and decile ranking.
+
         </div>
 
         <div class="tech-item">
-          <strong>Agent Workflows:</strong>
-          Recruiter-assistance agent, candidate-scoring tools
-          and report-generation integration.
+
+          <strong>Solution Architecture:</strong>
+
+          Predictive component integration,
+          AI-agent workflows and business-facing
+          report delivery.
+
         </div>
 
         <div class="tech-item">
-          <strong>Reporting:</strong>
-          Candidate-specific PDF generation and delivery
-          to Recruit Managers.
+
+          <strong>Document Automation:</strong>
+
+          Candidate-specific PDF generation and
+          integrated report delivery.
+
         </div>
 
         <div class="tech-item">
+
           <strong>Statistical Evaluation:</strong>
-          Hypothesis tests, confidence intervals, top-decile lift
-          and sales and retention analysis.
+
+          Hypothesis testing, confidence intervals,
+          predictive lift and historical outcome analysis.
+
         </div>
 
         <div class="tech-item">
-          <strong>Business Delivery:</strong>
-          Stakeholder requirements, independent implementation,
-          pilot delivery and what-if scenario analysis.
+
+          <strong>Forward Deployed Engineering:</strong>
+
+          Stakeholder discovery, technical scoping,
+          end-to-end engineering, enterprise integration
+          and pilot delivery.
+
         </div>
+
+        <div class="tech-item">
+
+          <strong>Business Impact Assessment:</strong>
+
+          Operational performance evaluation,
+          stakeholder feedback and scenario modelling.
+
+        </div>
+
       </div>
+
     </section>
+
+    <!-- ==================== PRODUCTION READINESS ==================== -->
 
     <section>
-      <h2>Current Status and Next Milestone</h2>
+
+      <h2>Production Readiness &amp; Next Milestone</h2>
 
       <p>
-        AdvisorFit is currently <strong>in pilot</strong>,
-        with <strong>production rollout planned for January 2027</strong>.
+        AdvisorFit is currently operating in pilot,
+        with <strong>production rollout planned for
+        January 2027</strong>.
       </p>
 
       <p>
-        Pilot operating metrics and manager feedback are available.
-        Actual improvements in recruitment, sales and retention
-        outcomes remain to be established.
+        The next stage is focused on progressing the
+        pilot solution towards broader enterprise
+        deployment.
       </p>
+
+      <p>
+        Proposed production-readiness priorities include:
+      </p>
+
+      <ul>
+
+        <li>
+
+          <strong>Operational Reliability:</strong>
+
+          Strengthening data validation, exception handling
+          and report-generation coverage.
+
+        </li>
+
+        <li>
+
+          <strong>System Observability:</strong>
+
+          Establishing monitoring for data quality,
+          workflow failures, processing latency and
+          report-generation performance.
+
+        </li>
+
+        <li>
+
+          <strong>Predictive Model Monitoring:</strong>
+
+          Monitoring model performance, input-data drift
+          and changes in business outcomes over time.
+
+        </li>
+
+        <li>
+
+          <strong>Enterprise Security &amp; Governance:</strong>
+
+          Validating appropriate access controls,
+          candidate-data protection and operational governance.
+
+        </li>
+
+        <li>
+
+          <strong>Business Adoption:</strong>
+
+          Assessing Recruit Manager usage, feedback
+          and integration into recruitment operations.
+
+        </li>
+
+        <li>
+
+          <strong>Business Outcome Measurement:</strong>
+
+          Validating actual recruitment, sales and
+          retention improvements following broader deployment.
+
+        </li>
+
+      </ul>
+
+      <p class="note">
+        These are proposed production-readiness activities
+        and should not be interpreted as completed
+        production capabilities.
+      </p>
+
     </section>
 
+    <!-- ==================== FDE DELIVERY SUMMARY ==================== -->
+
+    <section>
+
+      <h2>Forward Deployed Engineering — Delivery Summary</h2>
+
+      <p>
+        AdvisorFit represents the complete engineering
+        journey from understanding a real business problem
+        to delivering an integrated AI solution within
+        an enterprise operational environment.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Discover</h3>
+
+          <p>
+            Understand stakeholder requirements,
+            operational challenges and business objectives.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Design</h3>
+
+          <p>
+            Translate business requirements into
+            an integrated technical solution architecture.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Engineer</h3>
+
+          <p>
+            Independently build data pipelines,
+            predictive components and AI-agent workflows.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Integrate</h3>
+
+          <p>
+            Connect scoring, contextual intelligence,
+            document generation and report delivery.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Deploy &amp; Validate</h3>
+
+          <p>
+            Deliver the solution through a business-facing
+            pilot and evaluate operational performance.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Measure &amp; Scale</h3>
+
+          <p>
+            Quantify potential business value and
+            support planning for broader production rollout.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p style="margin-top: 18px;">
+
+        The project demonstrates my ability to operate
+        at the intersection of software engineering,
+        applied AI, enterprise integration and business
+        stakeholder engagement, taking ownership of
+        the solution rather than an isolated technical
+        component.
+
+      </p>
+
+    </section>
+
+    <!-- ==================== RESPONSIBLE AI NOTE ==================== -->
+
     <footer class="footer-note">
-      <strong>Decision-Support Note:</strong>
-      AdvisorFit supports candidate prioritisation and interview
-      preparation. Model scores are predictive signals, not
-      guarantees of future performance. Recruit Managers and
-      business leaders retain final hiring judgment. Time savings
-      are manager-reported, model results reflect historical
-      evaluation, and projected AFYP uplift requires validation.
+
+      <strong>Responsible AI &amp; Decision-Support Note:</strong>
+
+      AdvisorFit supports candidate prioritisation and
+      interview preparation. Model scores and AI-generated
+      insights are decision-support signals rather than
+      guarantees of future performance or automated
+      recruitment decisions.
+
+      Recruit Managers and business leaders retain
+      responsibility for final hiring decisions.
+
+      Time savings are manager-reported, predictive results
+      reflect historical evaluation, and projected AFYP
+      uplift requires further validation.
+
     </footer>
+
+    <!-- ==================== FOOTER ==================== -->
+
+    <div class="footer">
+
+      Manish Saroha |
+      Forward Deployed AI Engineering |
+      AdvisorFit Case Study
+
+    </div>
+
   </main>
+
 </body>
 </html>
