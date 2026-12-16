@@ -1,12 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Telemetry Failure Prediction & Proactive SR Automation</title>
-  <link rel="stylesheet" href="styles.css" />
+
+  <meta
+    name="description"
+    content="Enterprise predictive diagnostics and proactive service operations case study covering stakeholder engagement, solution architecture, telemetry engineering, machine learning and operational integration."
+  />
+
+  <title>Enterprise Predictive Diagnostics &amp; Proactive Service Operations | C5i</title>
 
   <style>
+
     * {
       margin: 0;
       padding: 0;
@@ -23,51 +31,74 @@
     .container {
       max-width: 1100px;
       margin: 40px auto;
-      background: #ffffff;
       padding: 40px;
+      background: #ffffff;
       border-radius: 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
       border-top: 8px solid #febe10;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     }
 
     h1 {
-      font-size: 34px;
+      margin-bottom: 12px;
       color: #003b5c;
-      margin-bottom: 32px;
+      font-size: 34px;
       line-height: 1.2;
       font-weight: 800;
     }
 
+    .subtitle {
+      max-width: 950px;
+      margin-bottom: 18px;
+      color: #4b5563;
+      font-size: 17px;
+    }
+
+    .author {
+      margin-bottom: 24px;
+      color: #4b5563;
+      font-size: 15px;
+    }
+
+    .role-tag {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 6px 14px;
+      background: #003b5c;
+      color: #ffffff;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
     section {
-      margin-bottom: 34px;
+      margin-bottom: 30px;
       padding: 24px;
-      border-radius: 16px;
       background: #f9fafb;
       border-left: 6px solid #febe10;
+      border-radius: 16px;
     }
 
     h2 {
-      font-size: 24px;
-      color: #003b5c;
       margin-bottom: 14px;
+      color: #003b5c;
+      font-size: 24px;
       font-weight: 800;
     }
 
+    h3 {
+      margin-bottom: 8px;
+      color: #003b5c;
+      font-size: 18px;
+    }
+
     p {
-      font-size: 16px;
       margin-bottom: 12px;
       color: #374151;
-    }
-
-    ul {
-      padding-left: 20px;
-      margin-top: 10px;
-    }
-
-    li {
-      margin-bottom: 10px;
       font-size: 16px;
-      color: #374151;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
     }
 
     strong {
@@ -75,82 +106,214 @@
       font-weight: 700;
     }
 
-    em {
-      color: #374151;
+    ul,
+    ol {
+      margin-top: 10px;
+      padding-left: 22px;
     }
 
-    section:nth-of-type(2) ul,
-    section:nth-of-type(3) ul,
-    section:nth-of-type(5) ul,
-    section:nth-of-type(6) ul,
-    section:nth-of-type(8) ul {
-      list-style: none;
-      padding-left: 0;
+    li {
+      margin-bottom: 12px;
+      color: #374151;
+      font-size: 16px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 18px;
       margin-top: 18px;
     }
 
-    section:nth-of-type(2) li,
-    section:nth-of-type(3) li,
-    section:nth-of-type(5) li,
-    section:nth-of-type(6) li,
-    section:nth-of-type(8) li {
-      background: #ffffff;
+    .card {
       padding: 18px;
-      border-radius: 14px;
+      background: #ffffff;
       border: 1px solid #e5e7eb;
+      border-radius: 14px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .card p {
+      font-size: 15px;
+    }
+
+    .metric {
+      display: block;
+      margin-bottom: 6px;
+      color: #003b5c;
+      font-size: 30px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .label {
+      display: block;
+      margin-bottom: 8px;
+      color: #003b5c;
+      font-weight: bold;
+    }
+
+    .tech-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .tech-item {
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    .architecture {
+      max-width: 850px;
+      margin: 24px auto;
+    }
+
+    .architecture-node {
+      padding: 18px;
+      background: #ffffff;
+      border: 2px solid #003b5c;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .architecture-node h3 {
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+
+    .architecture-node p {
       margin-bottom: 0;
+      font-size: 14px;
     }
 
-    section:nth-of-type(6) {
+    .architecture-node.highlight {
       background: #003b5c;
-      border-left: 6px solid #febe10;
+      border-color: #003b5c;
     }
 
-    section:nth-of-type(6) h2 {
+    .architecture-node.highlight h3 {
       color: #febe10;
     }
 
-    section:nth-of-type(6) li {
-      background: #ffffff;
-      color: #374151;
-    }
-
-    section:nth-of-type(6) .disclaimer {
-      color: #ffffff;
-      margin-top: 18px;
-      margin-bottom: 0;
-    }
-
-    section:nth-of-type(6) .disclaimer em {
+    .architecture-node.highlight p {
       color: #ffffff;
     }
 
-    section:last-of-type {
+    .architecture-node.output {
       background: #fff8db;
-      border-left: 6px solid #f3d66b;
-      border: 1px solid #f3d66b;
+      border-color: #febe10;
     }
 
-    section:last-of-type h2 {
+    .architecture-arrow {
       color: #003b5c;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      line-height: 1.4;
     }
 
-    section:last-of-type li {
-      background: #ffffff;
+    .architecture-branch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
     }
 
-    section:last-of-type p {
+    .impact-box {
+      margin-top: 18px;
+      padding: 22px;
+      background: #003b5c;
+      border-radius: 16px;
+    }
+
+    .impact-box h3,
+    .impact-box strong {
+      color: #febe10;
+    }
+
+    .impact-box p {
+      color: #ffffff;
+    }
+
+    .state-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .state {
+      min-width: 145px;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .healthy {
+      background: #e8f5e9;
+      border: 1px solid #81c784;
+      color: #256029;
+    }
+
+    .degraded {
+      background: #fff8db;
+      border: 1px solid #febe10;
+      color: #856404;
+    }
+
+    .critical {
+      background: #fde8e8;
+      border: 1px solid #ef9a9a;
+      color: #991b1b;
+    }
+
+    .state-arrow {
+      color: #003b5c;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .note {
+      margin-top: 18px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .footer-note {
+      padding: 18px;
+      background: #fff8db;
+      border: 1px solid #f3d66b;
+      border-radius: 12px;
       color: #374151;
+      font-size: 15px;
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      color: #6b7280;
+      font-size: 14px;
     }
 
     @media (max-width: 768px) {
+
       .container {
-        margin: 20px;
-        padding: 24px;
+        margin: 16px;
+        padding: 22px;
       }
 
       h1 {
@@ -165,115 +328,1526 @@
         padding: 18px;
       }
 
-      section:nth-of-type(2) ul,
-      section:nth-of-type(3) ul,
-      section:nth-of-type(5) ul,
-      section:nth-of-type(6) ul,
-      section:nth-of-type(8) ul {
+      .grid,
+      .tech-list,
+      .architecture-branch {
         grid-template-columns: 1fr;
       }
+
+      .state-flow {
+        flex-direction: column;
+      }
+
+      .state-arrow {
+        transform: rotate(90deg);
+      }
+
     }
+
   </style>
+
 </head>
+
 <body>
-  <div class="container">
-    <h1>Telemetry Failure Prediction & Proactive SR Automation</h1>
 
-    <section>
-      <h2>Project Overview</h2>
-      <p>
-        This project turns raw <strong>device telemetry</strong> into early warnings and
-        clear actions. We model <em>trigger-symptom sequences</em> that typically precede
-        incidents and predict whether they will culminate in a <strong>Service Request (SR)</strong>
-        creation. The system continuously analyzes incoming signals, identifies risky
-        symptom chains, and surfaces <strong>proactive recommendations</strong> so engineers can
-        intervene before failure, reducing downtime and improving customer experience.
+  <main class="container">
+
+    <!-- ==================== HEADER ==================== -->
+
+    <header>
+
+      <div class="role-tag">
+        Applied AI &amp; Enterprise Solution Engineering
+      </div>
+
+      <h1>
+        Enterprise Predictive Diagnostics &amp;
+        Proactive Service Operations
+      </h1>
+
+      <p class="subtitle">
+        Transforming complex device telemetry into an integrated
+        predictive diagnostics solution that enables early failure
+        detection, proactive operational intervention and more
+        efficient service delivery.
       </p>
-    </section>
 
-    <section>
-      <h2>Key Features</h2>
-      <ul>
-        <li><strong>Sequence-Aware Detection:</strong> Learns patterns where <em>trigger symptoms</em> form a chain that commonly leads to SR creation.</li>
-        <li><strong>Hybrid Modeling:</strong> Uses <em>Hidden Markov Models (HMM)</em> to encode temporal state transitions and an <em>XGBoost</em> meta-classifier to score failure risk.</li>
-        <li><strong>Proactive Alerts:</strong> Generates early warnings with recommended next actions (e.g., component check, firmware update, workload throttle).</li>
-        <li><strong>Operational Integration:</strong> Publishes insights to dashboards (e.g., Power BI) and pushes notifications to on-call workflows.</li>
-        <li><strong>Explainability:</strong> Highlights top symptoms, state transitions, and features contributing to risk scores.</li>
-        <li><strong>Scalable Ingestion:</strong> Handles high-frequency telemetry from many devices with streaming-friendly preprocessing.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Technologies and Tools</h2>
-      <ul>
-        <li><strong>Programming:</strong> Python</li>
-        <li><strong>Sequence Modeling:</strong> Hidden Markov Models (hmmlearn / custom), n-gram & duration features</li>
-        <li><strong>Meta Classifier:</strong> XGBoost (gradient boosted trees)</li>
-        <li><strong>Data Processing:</strong> Pandas, NumPy (windowing, sequence builds, feature stores)</li>
-        <li><strong>Visualization & Ops:</strong> Power BI dashboards; alerting via webhooks</li>
-        <li><strong>Storage:</strong> SQL warehouse; Excel exports for legacy reporting</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Problem Statement</h2>
-      <p>
-        In complex systems, failures rarely appear as isolated events—they are preceded by
-        <strong>symptom sequences</strong>. Without modeling the order and timing of these signals,
-        teams react late, miss SLAs, and open SRs only after customer impact. We needed a
-        solution that <em>understands temporal patterns</em> in telemetry, predicts likely SR
-        creation ahead of time, and prescribes the most effective preventative action.
+      <p class="author">
+        <strong>Manish Saroha</strong> |
+        C5i |
+        Senior Data Scientist |
+        April 2024 – November 2025
       </p>
-    </section>
+
+    </header>
+
+    <!-- ==================== EXECUTIVE SUMMARY ==================== -->
 
     <section>
-      <h2>Solution Approach</h2>
+
+      <h2>Executive Summary</h2>
+
       <p>
-        We build sequences from incoming telemetry and detect <em>trigger chains</em> using an
-        <strong>HMM</strong> to map observed symptoms to hidden health states (Healthy → Degraded →
-        Critical). The per-sequence state probabilities, dwell times, and transition
-        statistics are then fed into an <strong>XGBoost</strong> meta-classifier to predict the
-        probability of <strong>SR creation within a lead window</strong> (e.g., next 24–72 hours).
-        The system outputs risk scores, top contributing symptoms, and <em>action playbooks</em>.
+        Engineered an enterprise predictive diagnostics solution
+        that converts raw device telemetry into actionable
+        intelligence for service and operational teams.
       </p>
-      <ul>
-        <li><strong>Sequence Construction:</strong> Sliding windows, event bucketing, inter-arrival gaps, and symptom n-grams.</li>
-        <li><strong>HMM Features:</strong> State posteriors, transition likelihoods, dwell times, and last state change recency.</li>
-        <li><strong>Meta Features:</strong> Recency counts, velocity/acceleration of KPIs, seasonality flags, device cohort stats.</li>
-        <li><strong>Classifier Output:</strong> P(SR | sequence), lead time band, and mitigation suggestions.</li>
-      </ul>
-    </section>
 
-    <section>
-      <h2>Results</h2>
-      <ul>
-        <li><strong>Early Warnings:</strong> Identified high-risk chains with meaningful lead time for intervention.</li>
-        <li><strong>Reduced Reactive SRs:</strong> Fewer surprise SRs as teams acted on proactive alerts.</li>
-        <li><strong>Operational Efficiency:</strong> Shorter triage cycles and clearer ownership via recommended actions.</li>
-        <li><strong>Stakeholder Confidence:</strong> Transparent explanations (top symptoms/paths) built trust in the model.</li>
-      </ul>
-      <p class="disclaimer"><em>Note:</em> Exact metrics (precision/recall, lead-time lift) can be added for the target environment once validated.</p>
-    </section>
-
-    <section>
-      <h2>Challenges</h2>
       <p>
-        Key challenges included sparse/fragmented symptom logs, aligning clocks across sources,
-        handling non-stationary behavior after firmware changes, and balancing early alerts
-        with false positives. We iterated on sequence definitions, HMM state counts, class
-        weights, and thresholding policies to optimize <em>lead time vs. accuracy</em> trade-offs.
+        The solution combines temporal sequence modelling,
+        predictive machine learning, telemetry integration,
+        explainable risk assessment and operational alerting
+        to identify symptom patterns that precede the creation
+        of a <strong>Service Request (SR)</strong>.
       </p>
+
+      <p>
+        My responsibilities extended beyond model development
+        to technical problem scoping, solution design,
+        hands-on engineering, operational integration and
+        communicating actionable insights to stakeholders.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <span class="metric">92%</span>
+
+          <span class="label">
+            Prediction precision
+          </span>
+
+          <p>
+            Precision achieved in identifying high-risk
+            telemetry sequences associated with SR creation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">88%</span>
+
+          <span class="label">
+            Prediction recall
+          </span>
+
+          <p>
+            Recall achieved in identifying relevant
+            high-risk service request patterns.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">25%</span>
+
+          <span class="label">
+            Reduction in MTTR
+          </span>
+
+          <p>
+            Contribution to reduced mean time to resolution
+            through predictive intelligence and more
+            efficient operational troubleshooting.
+          </p>
+
+        </div>
+
+      </div>
+
     </section>
 
+    <!-- ==================== BUSINESS PROBLEM ==================== -->
+
     <section>
-      <h2>Future Enhancements</h2>
+
+      <h2>Business Problem &amp; Operational Requirements</h2>
+
+      <p>
+        In complex enterprise device environments,
+        failures rarely appear as isolated events.
+        They are frequently preceded by a sequence of
+        abnormal symptoms and changes in device behaviour.
+      </p>
+
+      <p>
+        Traditional reactive support processes identify
+        incidents after a failure or customer impact has
+        already occurred, increasing troubleshooting effort,
+        resolution time and potential SLA violations.
+      </p>
+
+      <p>
+        The engineering challenge was to translate fragmented
+        telemetry signals into actionable predictive intelligence
+        that service teams could use within their existing
+        operational workflows.
+      </p>
+
+      <p>
+        The solution was designed around the following
+        business and operational objectives:
+      </p>
+
       <ul>
-        <li>Incorporate <strong>cost-aware thresholds</strong> based on SLA penalties and service costs.</li>
-        <li>Add <strong>online learning</strong> to adapt HMM and XGBoost to drift and new symptom codes.</li>
-        <li>Extend to <strong>multivariate state-space models</strong> and attention-based sequence encoders.</li>
-        <li>Tighten <strong>closed-loop automation</strong>: auto-open preventative tasks when risk exceeds policy.</li>
+
+        <li>
+          Identify meaningful symptom sequences before
+          potential service incidents.
+        </li>
+
+        <li>
+          Predict the likelihood of future Service Request
+          creation using historical telemetry patterns.
+        </li>
+
+        <li>
+          Provide operational teams with clear explanations
+          of the underlying risk signals.
+        </li>
+
+        <li>
+          Translate predictive outputs into actionable
+          troubleshooting and preventative recommendations.
+        </li>
+
+        <li>
+          Integrate intelligence into existing dashboards
+          and operational alerting workflows.
+        </li>
+
+        <li>
+          Improve service efficiency while balancing
+          early intervention against unnecessary alerts.
+        </li>
+
       </ul>
+
     </section>
-  </div>
+
+    <!-- ==================== MY ROLE ==================== -->
+
+    <section>
+
+      <h2>My Role &amp; Engineering Responsibilities</h2>
+
+      <p>
+        As a Senior Data Scientist at C5i, I worked at
+        the intersection of applied machine learning,
+        software engineering, enterprise data integration
+        and operational solution delivery.
+      </p>
+
+      <p>
+        My contribution focused on translating operational
+        requirements into an integrated technical solution,
+        rather than delivering an isolated predictive model.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Technical Problem Scoping</h3>
+
+          <p>
+            Translated service-operation challenges into
+            predictive diagnostics requirements, defining
+            relevant telemetry patterns, prediction targets
+            and actionable outputs.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Solution Architecture</h3>
+
+          <p>
+            Designed the predictive workflow connecting
+            telemetry preparation, temporal sequence modelling,
+            risk classification and operational intelligence.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Hands-on Engineering</h3>
+
+          <p>
+            Developed Python-based data-processing workflows,
+            sequence-construction logic, feature engineering
+            and integrated predictive components.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Enterprise Data Integration</h3>
+
+          <p>
+            Transformed fragmented telemetry and historical
+            service information into consistent,
+            model-ready device-level sequences.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Operational Integration</h3>
+
+          <p>
+            Connected predictive outputs with dashboards,
+            risk explanations and proactive alerting
+            workflows used by operational teams.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Technical &amp; Business Validation</h3>
+
+          <p>
+            Evaluated predictive performance, investigated
+            failure patterns and assessed the solution's
+            contribution to operational efficiency.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== SOLUTION ARCHITECTURE ==================== -->
+
+    <section>
+
+      <h2>End-to-End Solution Architecture</h2>
+
+      <p>
+        The solution was structured as a connected enterprise
+        intelligence workflow, transforming incoming device
+        telemetry into risk scores, explanations and
+        operational recommendations.
+      </p>
+
+      <div class="architecture">
+
+        <div class="architecture-node">
+
+          <h3>Enterprise Device Telemetry</h3>
+
+          <p>
+            Device events | Symptom logs | Performance KPIs |
+            Firmware information | Historical Service Requests
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node">
+
+          <h3>Data Integration &amp; Preprocessing</h3>
+
+          <p>
+            SQL data extraction | Python processing |
+            Timestamp alignment | Data validation |
+            Event standardisation
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node">
+
+          <h3>Temporal Sequence Construction</h3>
+
+          <p>
+            Sliding windows | Event bucketing |
+            Inter-arrival gaps | Symptom n-grams |
+            Device-level event sequences
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-branch">
+
+          <div class="architecture-node">
+
+            <h3>Hidden Markov Model</h3>
+
+            <p>
+              Latent device-health states,
+              transition probabilities, state posteriors
+              and dwell-time features.
+            </p>
+
+          </div>
+
+          <div class="architecture-node">
+
+            <h3>Telemetry Feature Engineering</h3>
+
+            <p>
+              Symptom frequency, KPI trends,
+              event recency, seasonality
+              and device-cohort characteristics.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node highlight">
+
+          <h3>XGBoost Predictive Risk Engine</h3>
+
+          <p>
+            Combined temporal and telemetry features |
+            Service Request probability |
+            Risk classification |
+            Predictive prioritisation
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node">
+
+          <h3>Explainability &amp; Actionable Intelligence</h3>
+
+          <p>
+            Risk-driving symptoms |
+            Relevant state transitions |
+            Lead-time estimates |
+            Recommended mitigation actions
+          </p>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-branch">
+
+          <div class="architecture-node output">
+
+            <h3>Operational Dashboards</h3>
+
+            <p>
+              Power BI |
+              Device-risk visibility |
+              Operational prioritisation
+            </p>
+
+          </div>
+
+          <div class="architecture-node output">
+
+            <h3>Proactive Alerting Workflows</h3>
+
+            <p>
+              Webhook-based notifications |
+              Risk-triggered alerts |
+              Recommended next actions
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="architecture-arrow">
+          &darr;
+        </div>
+
+        <div class="architecture-node output">
+
+          <h3>Service Engineers &amp; Operations Teams</h3>
+
+          <p>
+            Proactive investigation |
+            Prioritised troubleshooting |
+            Preventative intervention |
+            Human-led operational decisions
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="note">
+        The diagram represents the logical solution architecture
+        and operational workflow rather than confidential
+        enterprise infrastructure or physical deployment topology.
+      </p>
+
+    </section>
+
+    <!-- ==================== ENGINEERING IMPLEMENTATION ==================== -->
+
+    <section>
+
+      <h2>Engineering Implementation</h2>
+
+      <ul>
+
+        <li>
+
+          <strong>Telemetry Data Integration:</strong>
+
+          Processed device events, symptom logs,
+          performance indicators and historical service
+          information to create consistent inputs for
+          predictive analysis.
+
+        </li>
+
+        <li>
+
+          <strong>Temporal Sequence Engineering:</strong>
+
+          Constructed device-level symptom sequences
+          using sliding windows, event bucketing,
+          inter-arrival gaps and temporal feature extraction.
+
+        </li>
+
+        <li>
+
+          <strong>Latent State Modelling:</strong>
+
+          Applied Hidden Markov Models to infer underlying
+          device-health states from observed telemetry
+          and symptom patterns.
+
+        </li>
+
+        <li>
+
+          <strong>Predictive Feature Integration:</strong>
+
+          Combined HMM-derived state probabilities,
+          transition statistics and dwell times with
+          additional telemetry and device-level features.
+
+        </li>
+
+        <li>
+
+          <strong>Service Request Prediction:</strong>
+
+          Integrated the engineered features into an
+          XGBoost classifier to estimate the probability
+          of future Service Request creation.
+
+        </li>
+
+        <li>
+
+          <strong>Explainability:</strong>
+
+          Surfaced relevant symptoms, temporal patterns
+          and contributing features to help operational
+          teams interpret predictive risk scores.
+
+        </li>
+
+        <li>
+
+          <strong>Operational Workflow Integration:</strong>
+
+          Translated predictive intelligence into
+          dashboard outputs, proactive notifications
+          and recommended mitigation actions.
+
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- ==================== HYBRID ML ARCHITECTURE ==================== -->
+
+    <section>
+
+      <h2>Hybrid Predictive Intelligence Architecture</h2>
+
+      <p>
+        A conventional classification model can identify
+        relationships between individual features and
+        historical failures. However, device failures often
+        depend on the order, duration and timing of
+        preceding symptoms.
+      </p>
+
+      <p>
+        To capture both temporal behaviour and broader
+        device characteristics, the solution combines
+        <strong>Hidden Markov Models</strong> with
+        <strong>XGBoost</strong>.
+      </p>
+
+      <h3>
+        Illustrative Device-Health State Progression
+      </h3>
+
+      <div class="state-flow">
+
+        <div class="state healthy">
+          Healthy
+        </div>
+
+        <div class="state-arrow">
+          &rarr;
+        </div>
+
+        <div class="state degraded">
+          Degraded
+        </div>
+
+        <div class="state-arrow">
+          &rarr;
+        </div>
+
+        <div class="state critical">
+          Critical
+        </div>
+
+      </div>
+
+      <p class="note">
+        The state progression illustrates possible device
+        deterioration. Actual state transitions can vary,
+        including recovery and repeated transitions.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Hidden Markov Models</h3>
+
+          <p>
+            Capture temporal dependencies between observed
+            symptoms and underlying device-health states.
+          </p>
+
+          <p>
+            Extract state posteriors, transition likelihoods,
+            dwell times and recent state changes.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>XGBoost Risk Classification</h3>
+
+          <p>
+            Combines HMM-derived features with additional
+            telemetry characteristics to estimate future
+            Service Request risk.
+          </p>
+
+          <p>
+            Captures nonlinear relationships and interactions
+            between temporal and device-level features.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p style="margin-top: 18px;">
+
+        The separation allows the temporal component to
+        represent device behaviour over time, while the
+        classification component converts those signals
+        into operationally useful predictive risk scores.
+
+      </p>
+
+    </section>
+
+    <!-- ==================== PLATFORM CAPABILITIES ==================== -->
+
+    <section>
+
+      <h2>Operational Solution Capabilities</h2>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Sequence-Aware Failure Detection</h3>
+
+          <p>
+            Identifies chains of symptoms that historically
+            precede Service Request creation rather than
+            analysing individual events in isolation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Predictive Risk Assessment</h3>
+
+          <p>
+            Estimates device-level risk using temporal
+            patterns, historical service outcomes and
+            additional device characteristics.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Proactive Operational Alerts</h3>
+
+          <p>
+            Surfaces high-risk patterns to operational
+            teams before potential service incidents,
+            supporting earlier investigation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Actionable Recommendations</h3>
+
+          <p>
+            Associates predictive signals with relevant
+            troubleshooting recommendations, such as
+            component inspection, firmware review
+            or workload assessment.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Explainable Diagnostics</h3>
+
+          <p>
+            Highlights contributing symptoms,
+            device-health state transitions and
+            risk-driving characteristics.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Enterprise Workflow Integration</h3>
+
+          <p>
+            Makes predictive outputs accessible through
+            Power BI dashboards and operational
+            notification workflows.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== OPERATIONAL WORKFLOW ==================== -->
+
+    <section>
+
+      <h2>Telemetry-to-Intervention Workflow</h2>
+
+      <ol>
+
+        <li>
+
+          <strong>Telemetry Collection:</strong>
+
+          Retrieve incoming device telemetry,
+          performance signals and symptom events.
+
+        </li>
+
+        <li>
+
+          <strong>Data Preparation:</strong>
+
+          Align timestamps, standardise events and
+          prepare device-level telemetry sequences.
+
+        </li>
+
+        <li>
+
+          <strong>Temporal Pattern Recognition:</strong>
+
+          Identify latent device-health behaviour and
+          suspicious symptom transitions using the HMM.
+
+        </li>
+
+        <li>
+
+          <strong>Predictive Feature Generation:</strong>
+
+          Combine temporal behaviour with event frequency,
+          recency, KPI trends and device characteristics.
+
+        </li>
+
+        <li>
+
+          <strong>Risk Scoring:</strong>
+
+          Generate a probability of future Service Request
+          creation through the XGBoost classifier.
+
+        </li>
+
+        <li>
+
+          <strong>Risk Prioritisation:</strong>
+
+          Identify high-risk devices using operational
+          thresholds and relevant prediction windows.
+
+        </li>
+
+        <li>
+
+          <strong>Operational Intelligence:</strong>
+
+          Generate risk explanations and associated
+          mitigation recommendations.
+
+        </li>
+
+        <li>
+
+          <strong>Workflow Delivery:</strong>
+
+          Surface predictive insights through dashboards
+          and operational alerting mechanisms.
+
+        </li>
+
+        <li>
+
+          <strong>Engineering Intervention:</strong>
+
+          Enable service teams to investigate potential
+          issues and determine appropriate preventative
+          or corrective actions.
+
+        </li>
+
+      </ol>
+
+    </section>
+
+    <!-- ==================== TECHNICAL DESIGN DECISIONS ==================== -->
+
+    <section>
+
+      <h2>Key Technical Design Decisions</h2>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Temporal Modelling over Static Features</h3>
+
+          <p>
+            Represented ordered symptom behaviour rather
+            than relying exclusively on aggregated
+            telemetry statistics.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Hybrid Model Design</h3>
+
+          <p>
+            Combined the temporal state-modelling
+            capabilities of HMMs with the nonlinear
+            classification capabilities of XGBoost.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Operationally Relevant Prediction Windows</h3>
+
+          <p>
+            Considered lead windows, such as 24 to 72 hours,
+            to balance actionable advance warning against
+            prediction reliability.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Precision–Recall Trade-off</h3>
+
+          <p>
+            Balanced the cost of missed service incidents
+            against excessive alerts that could increase
+            operational workload.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Explainable Risk Outputs</h3>
+
+          <p>
+            Prioritised interpretable symptom patterns
+            and risk-driving characteristics over
+            unexplained predictive scores.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Integration over Standalone Analytics</h3>
+
+          <p>
+            Delivered predictive intelligence through
+            existing operational tools instead of
+            requiring users to interpret raw model outputs.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== TECHNICAL RESULTS ==================== -->
+
+    <section>
+
+      <h2>Technical Performance &amp; Business Outcomes</h2>
+
+      <p>
+        Evaluated the predictive solution across technical
+        performance and operational efficiency, ensuring
+        that model outputs were relevant to real-world
+        service workflows.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <span class="metric">92%</span>
+
+          <span class="label">
+            Precision
+          </span>
+
+          <p>
+            Approximately 92% of positive predictions
+            corresponded to the target service request
+            outcome in the reported evaluation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">88%</span>
+
+          <span class="label">
+            Recall
+          </span>
+
+          <p>
+            Identified approximately 88% of actual
+            positive cases in the reported evaluation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <span class="metric">25%</span>
+
+          <span class="label">
+            MTTR reduction
+          </span>
+
+          <p>
+            The solution contributed to a reduction in
+            mean time to resolution by supporting
+            more efficient operational investigation.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="impact-box">
+
+        <h3>Business Impact</h3>
+
+        <p>
+          The solution supported a shift from purely
+          reactive incident management towards
+          predictive and proactive service operations.
+        </p>
+
+        <p>
+          By connecting predictive intelligence with
+          operational workflows, the solution contributed
+          to a <strong>25% reduction in mean time to
+          resolution</strong>, while helping service teams
+          prioritise investigations and interpret
+          potential failure signals.
+        </p>
+
+      </div>
+
+      <p class="note">
+        Precision and recall describe reported predictive
+        performance. MTTR represents an operational outcome
+        to which the solution contributed, rather than
+        an improvement attributable exclusively to
+        the predictive model.
+      </p>
+
+    </section>
+
+    <!-- ==================== STAKEHOLDER DELIVERY ==================== -->
+
+    <section>
+
+      <h2>Operational Delivery &amp; Stakeholder Value</h2>
+
+      <p>
+        The value of the solution extended beyond predictive
+        accuracy. Its primary operational purpose was to
+        help service teams understand what required attention,
+        why it was relevant and which actions could be considered.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Service Engineers</h3>
+
+          <p>
+            Received interpretable risk signals and
+            relevant symptom information to support
+            investigation and troubleshooting.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Operations Teams</h3>
+
+          <p>
+            Gained visibility into high-risk devices
+            and potential service incidents through
+            operational dashboards.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Business Stakeholders</h3>
+
+          <p>
+            Gained a clearer understanding of the
+            relationship between predictive performance
+            and service-operation efficiency.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p style="margin-top: 18px;">
+
+        This integration of technical outputs and
+        operational requirements ensured that predictive
+        intelligence could support practical decisions
+        rather than remain an isolated analytical capability.
+
+      </p>
+
+    </section>
+
+    <!-- ==================== ENGINEERING CHALLENGES ==================== -->
+
+    <section>
+
+      <h2>Engineering Challenges &amp; Trade-offs</h2>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Fragmented Telemetry</h3>
+
+          <p>
+            Symptom logs could be sparse or incomplete,
+            creating challenges in reconstructing
+            meaningful temporal sequences.
+          </p>
+
+          <p>
+            Addressed through event standardisation,
+            sequence engineering and data preparation.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Timestamp Alignment</h3>
+
+          <p>
+            Events from different sources required
+            temporal alignment to preserve the
+            correct sequence of device behaviour.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Changing Device Behaviour</h3>
+
+          <p>
+            Firmware changes and evolving operating
+            conditions could alter previously observed
+            telemetry distributions and symptom patterns.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Alert Fatigue</h3>
+
+          <p>
+            Excessive false positives could reduce
+            operational confidence and increase
+            unnecessary investigation effort.
+          </p>
+
+          <p>
+            Evaluated class weights and thresholding
+            policies to balance operational trade-offs.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Sequence Model Complexity</h3>
+
+          <p>
+            Evaluated sequence definitions and HMM
+            state counts to balance temporal representation
+            against unnecessary model complexity.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Lead Time versus Accuracy</h3>
+
+          <p>
+            Earlier predictions provide more intervention
+            time but can introduce greater uncertainty.
+            Prediction windows therefore required careful
+            consideration of operational requirements.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== ENGINEERING STACK ==================== -->
+
+    <section>
+
+      <h2>Engineering Stack &amp; Technical Capabilities</h2>
+
+      <div class="tech-list">
+
+        <div class="tech-item">
+
+          <strong>Software Engineering:</strong>
+
+          Python, workflow development,
+          predictive component integration
+          and operational solution engineering.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Data Engineering:</strong>
+
+          SQL warehouse, pandas, NumPy,
+          telemetry preprocessing, data preparation
+          and temporal sequence construction.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Sequence Modelling:</strong>
+
+          Hidden Markov Models, hmmlearn or custom
+          implementations, state probabilities,
+          transition statistics and dwell-time features.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Predictive Machine Learning:</strong>
+
+          XGBoost, binary classification,
+          nonlinear feature interactions,
+          class weighting and risk estimation.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Temporal Feature Engineering:</strong>
+
+          Sliding windows, symptom n-grams,
+          inter-arrival times, KPI trends,
+          recency and device-cohort features.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Operational Integration:</strong>
+
+          Power BI dashboards, webhook-based
+          alerting and operational notifications.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Explainable AI:</strong>
+
+          Risk-driving features, contributing symptoms,
+          temporal state transitions and
+          actionable predictive insights.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Enterprise Reporting:</strong>
+
+          Operational dashboards, device-risk summaries
+          and Excel exports for legacy reporting
+          requirements.
+
+        </div>
+
+        <div class="tech-item">
+
+          <strong>Solution Delivery:</strong>
+
+          Technical scoping, operational requirements,
+          hands-on implementation, integration,
+          validation and stakeholder communication.
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== FUTURE ENHANCEMENTS ==================== -->
+
+    <section>
+
+      <h2>Future Engineering Enhancements</h2>
+
+      <p>
+        The solution provides a foundation for further
+        improvements in proactive service intelligence
+        and operational automation.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Cost-Aware Risk Thresholds</h3>
+
+          <p>
+            Incorporate service costs, intervention
+            expenses and SLA considerations into
+            operational risk-threshold decisions.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Model Adaptation &amp; Drift Monitoring</h3>
+
+          <p>
+            Introduce monitoring and incremental adaptation
+            mechanisms to respond to firmware changes,
+            new symptom codes and evolving device behaviour.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Advanced Sequence Architectures</h3>
+
+          <p>
+            Evaluate multivariate state-space models
+            and attention-based sequence encoders
+            for more complex telemetry dependencies.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Closed-Loop Operational Automation</h3>
+
+          <p>
+            Extend predictive alerts towards automatically
+            creating preventative tasks when risk exceeds
+            approved operational thresholds.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Operational Feedback Integration</h3>
+
+          <p>
+            Incorporate investigation outcomes and
+            service-engineer feedback into future
+            model evaluation and improvement cycles.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Scalable Telemetry Processing</h3>
+
+          <p>
+            Further optimise processing latency and
+            resource utilisation for increasing
+            telemetry volumes and device populations.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="note">
+        These enhancements represent proposed future
+        engineering opportunities and are not presented
+        as completed production capabilities.
+      </p>
+
+    </section>
+
+    <!-- ==================== SOLUTION DELIVERY SUMMARY ==================== -->
+
+    <section>
+
+      <h2>End-to-End Engineering Delivery Summary</h2>
+
+      <p>
+        This project demonstrates the ability to translate
+        a complex operational problem into an integrated
+        enterprise AI solution, connecting technical
+        engineering with practical business requirements.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+
+          <h3>Understand</h3>
+
+          <p>
+            Interpret operational service challenges,
+            telemetry behaviour and stakeholder requirements.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Design</h3>
+
+          <p>
+            Translate requirements into an integrated
+            predictive diagnostics architecture.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Engineer</h3>
+
+          <p>
+            Develop telemetry-processing workflows,
+            temporal features and predictive ML components.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Integrate</h3>
+
+          <p>
+            Connect predictive outputs with
+            operational dashboards, alerts
+            and actionable recommendations.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Validate</h3>
+
+          <p>
+            Assess predictive performance,
+            operational relevance and engineering
+            trade-offs.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Deliver Business Value</h3>
+
+          <p>
+            Support proactive troubleshooting,
+            more efficient service operations
+            and measurable operational improvements.
+          </p>
+
+        </div>
+
+      </div>
+
+      <p style="margin-top: 18px;">
+
+        Although my designation was Senior Data Scientist,
+        the responsibilities extended across applied AI,
+        software engineering, solution architecture,
+        enterprise integration and business-facing
+        technical delivery.
+
+      </p>
+
+      <p>
+
+        This experience established the engineering
+        foundation for my subsequent work in
+        Forward Deployed AI Engineering.
+
+      </p>
+
+    </section>
+
+    <!-- ==================== RESPONSIBLE USE NOTE ==================== -->
+
+    <footer class="footer-note">
+
+      <strong>Operational Decision-Support Note:</strong>
+
+      Predictive risk scores represent estimated
+      probabilities rather than guarantees of future
+      device failure.
+
+      Operational alerts and mitigation recommendations
+      support engineering investigation and do not
+      replace service-team judgment.
+
+      The architecture is a logical representation,
+      reported performance metrics reflect the
+      project evaluation, and proposed enhancements
+      are distinguished from implemented capabilities.
+
+    </footer>
+
+    <!-- ==================== FOOTER ==================== -->
+
+    <div class="footer">
+
+      Manish Saroha |
+      C5i |
+      Enterprise AI &amp; Solution Engineering |
+      Predictive Diagnostics Case Study
+
+    </div>
+
+  </main>
+
 </body>
 </html>
